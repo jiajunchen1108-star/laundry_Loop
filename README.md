@@ -6,7 +6,7 @@ This student project connects a shared laundry-room interface to a tabletop wash
 
 [Original submission ZIP](Group10_LaundryLoop_Code.zip) · [Full project guide](PROJECT_GUIDE.md) · [Washer hardware](HARDWARE.md)
 
-[Resident workflow](#follow-one-load) · [Desktop setup](#get-the-project-and-run-it-locally) · [Classroom walkthrough](#demonstrate-the-shared-room-with-two-residents) · [System architecture](#how-a-reservation-reaches-another-phone) · [Prototype setup](#connect-the-tabletop-washer) · [Verification](#verify-the-software-and-the-assembled-unit)
+[Resident workflow](#follow-one-load) · [Desktop setup](#get-the-project-and-run-it-locally) · [Windows guide](WINDOWS.md) · [Classroom walkthrough](#demonstrate-the-shared-room-with-two-residents) · [System architecture](#how-a-reservation-reaches-another-phone) · [Prototype setup](#connect-the-tabletop-washer) · [Verification](#verify-the-software-and-the-assembled-unit)
 
 ## The design brief
 
@@ -42,40 +42,44 @@ cd laundry_Loop
 
 Alternatively, download and extract the [submission ZIP](Group10_LaundryLoop_Code.zip), then open a terminal in the extracted `Group10_LaundryLoop_Code` folder. Both locations support the commands below.
 
-**Prerequisites.** Install Node.js 24 or later with npm, and make the Mosquitto executable available on your PATH. On macOS with Homebrew, run `brew install mosquitto`. Allow internet access on first launch to fetch Node-RED and the dependencies for the mode you choose.
+**Host tools.** Install Node.js 24 or later with npm and add the Mosquitto broker to your PATH. The first launch uses the internet to fetch Node-RED; the Expo classroom build also downloads its dependencies. [Node.js downloads](https://nodejs.org/en/download) · [Mosquitto downloads](https://mosquitto.org/download/)
 
-**Fastest desktop demo.** Run the command below, wait for **Laundry Loop ready**, and open `http://127.0.0.1:8096/`. Select **EN** in the header for English. Reserve an available washer and open **My laundry** to watch its simulated cycle. Use **History** to check the result after pickup. Press `Ctrl+C` in the launch terminal before switching modes.
+**Windows 10/11.** In PowerShell, check `node.exe --version`, `npm.cmd --version` and `Get-Command mosquitto.exe`. Choose **Desktop** in the Windows launch instructions. When `/state` returns three washers, open `http://127.0.0.1:8096/`. The same guide covers classroom QR setup, gateway tests and USB flashing. [Start the room on Windows](WINDOWS.md#start-the-room)
+
+**Standard launcher.** With a Unix build of Node.js, run the command below and wait for **Laundry Loop ready**. Open the same local address.
 
 ```sh
 npm start
 ```
 
+On either host, select **EN** in the header for English. Reserve an available washer, watch the cycle in **My laundry**, then check **History** after pickup. Stop the running services before switching modes.
+
 ## Demonstrate the shared room with two residents
 
 This walkthrough makes the handoff visible to an audience. Use a computer and a phone on the same Wi-Fi network or hotspot, or use two independent browser sessions on the computer.
 
-1. **Start the classroom.** From the project root, install the locked Expo dependencies and launch the classroom service.
+1. **Start the classroom.** On Windows, follow [Prepare a classroom QR demo](WINDOWS.md#prepare-a-classroom-qr-demo) and select the **Classroom QR** launch flags. With the standard launcher, run the commands below from the project root.
 
    ```sh
    npm --prefix native ci
    npm run classroom
    ```
 
-2. **Join the room.** When **Laundry Loop ready** appears, scan the terminal QR code with the phone’s camera and open it in the browser. To project the QR code, open `http://127.0.0.1:8096/qr` on the host. The classroom page and its HTTP API use the same address.
+2. **Join the room.** Once the shared room is ready, scan the terminal QR code with the phone’s camera and open it in the browser. To project the QR code, open `http://127.0.0.1:8096/qr` on the host. The classroom page and its HTTP API use the same address.
 3. **Reserve washer 03.** In a fresh room, use `test1` with the local demo password `laundry-test-only`. Confirm the reservation. Open a private browser window and sign in as `test2` with the same password. Both screens show 03 as reserved, and only `test1` can cancel it. To try first-time enrollment, choose **Join as a new resident** and save the credentials shown on the first visit.
 4. **Trigger a cycle.** Within the five-minute reservation window, open the Node-RED editor at `http://127.0.0.1:1886/` on the host. In **Laundry Loop · Washer Controls**, click the inject button beside **Start wash · 10 s** for washer 03. Both residents should see **Washing**, then **Awaiting pickup**.
 5. **Collect and compare.** As `test1`, choose **I've collected my laundry** in **My laundry** or the washer details. Check that 03 is available again on both devices. Only `test1` gets the completed record. On a fresh account, one on-time pickup takes the score from 80 to 82.
-6. **Stop the demo.** Press `Ctrl+C` in the host terminal. Restarting the ordinary live demo reuses the accounts and records in `.runtime/laundry.sqlite`.
+6. **Stop the demo.** Press `Ctrl+C` in the launcher terminal, or in each of the three Windows service windows. Restarting the ordinary live demo reuses the accounts and records in `.runtime/laundry.sqlite`.
 
 ## Choose a client
 
 | Client | How to run it | Where its state comes from |
 | --- | --- | --- |
-| Desktop web | `npm start` at the project root | Local live service with simulated washers. |
-| Phone browser | `npm run phone` at the project root, then open the printed LAN link | The host’s shared room. The phone entry supports first-time account enrollment. |
-| Classroom QR website | `npm run classroom` after installing the native dependencies | Shared resident accounts and reservations. The presenter controls the simulated start. |
+| Desktop web | [Windows desktop mode](WINDOWS.md#start-the-room) or `npm start` with the standard launcher | Local live service with simulated washers. |
+| Phone browser | [Windows phone mode](WINDOWS.md#start-the-room) or `npm run phone` with the standard launcher. Open the printed LAN link. | The host’s shared room. The phone entry supports first-time account enrollment. |
+| Classroom QR website | [Windows classroom mode](WINDOWS.md#prepare-a-classroom-qr-demo) or `npm run classroom` with the standard launcher after installing the native dependencies | Shared resident accounts and reservations. The presenter controls the simulated start. |
 | Standalone Expo / React Native | At the project root, use `npm run native` for the browser preview or `npm --prefix native run phone` for Expo Go with SDK 57 | A fresh install starts in local simulation. Configure a resident URL to join the live room; the sample and public-status options are also documented. [Expo setup](native/README.md) |
-| Native iPhone app | Open `iOS/LaundryLoop.xcodeproj`, select **LaundryLoop** and an iPhone simulator, then press **⌘R** | Starts in an offline demo that persists local records. To connect, tap the bell, choose **Pickup reminders → Live connection**, then enter the host address. Use `http://127.0.0.1:8096` on the simulator and the printed LAN address on a physical iPhone. [iPhone setup](iOS/README.md) |
+| Native iPhone app | Open `iOS/LaundryLoop.xcodeproj` in Xcode (requires macOS), select **LaundryLoop** and an iPhone simulator, then choose **Product → Run** | Starts in an offline demo that persists local records. To connect, tap the bell, choose **Pickup reminders → Live connection**, then enter the host address. Use `http://127.0.0.1:8096` on the simulator and the host’s printed LAN address on a physical iPhone. [iPhone setup](iOS/README.md) |
 
 The shared classroom uses a ten-second wash and a 90-second pickup window. In the standalone Expo simulation, the standard and quick programs run for 40 and 20 minutes respectively. Its accelerated ten-second demo uses a 15-second pickup window. Select the mode that matches the walkthrough you want to demonstrate.
 
@@ -96,7 +100,7 @@ In hardware mode, washer **03** represents the physical prototype. Washers **01*
 
 [![Hardware system overview with power branches, controllers, sensors and the wash-to-pickup sequence](hardware/v5/hardware-system-overview.png)](hardware/v5/hardware-system-overview.svg)
 
-1. **Wire and flash.** With power disconnected, follow the [pin wiring diagram](hardware/v5/v5-wiring-schematic.png) and [assembly guide](hardware/v5/POWER_AND_WIRING.md). The three branches supply the Pi through the C30D SE, the ESP32 at 5.0 V and the motor at 3.0 V. Check voltages and polarity before connecting loads. Disconnect the ESP32’s external 5 V supply before attaching USB to flash the [merged firmware](hardware/esp32/LaundryLoop-ESP32.bin). The [flashing guide](hardware/esp32/FLASHING.md) gives the board selection, offset and command.
+1. **Wire and flash.** With power disconnected, follow the [pin wiring diagram](hardware/v5/v5-wiring-schematic.png) and [assembly guide](hardware/v5/POWER_AND_WIRING.md). The three branches supply the Pi through the C30D SE, the ESP32 at 5.0 V and the motor at 3.0 V. Check voltages and polarity before connecting loads. Disconnect the ESP32’s external 5 V supply before attaching USB to flash the [merged firmware](hardware/esp32/LaundryLoop-ESP32.bin). For board selection, offset and commands, see the [flashing guide](hardware/esp32/FLASHING.md) or the [Windows COM-port walkthrough](WINDOWS.md#use-the-pc-to-prepare-the-hardware).
 2. **Prepare the Pi.** Copy the [standalone Pi deployment ZIP](hardware/pi5/LaundryLoop-Pi5.zip) onto a Raspberry Pi 5 running 64-bit Raspberry Pi OS. Unpack it and enter the `LaundryLoop-Pi5` directory. Install Node.js 24+ with npm, plus the packages below. Enable **Interface Options → I2C** in `sudo raspi-config`, reboot, and return to the project directory.
 
    ```sh
@@ -125,7 +129,7 @@ In hardware mode, washer **03** represents the physical prototype. Washers **01*
 | Pi and ESP32 | The deployment package’s calibration, probe and monitor commands ran with simulated sensor readings through HTTP, SQLite and MQTT. The ESP32 source compiled, and the published firmware matched the original release image. |
 | Assembled hardware | Physical acceptance remains open. Verify the ten-second motor and LED run, vibration detection, return to empty after unloading, and the resulting pickup record on the assembled unit. |
 
-To repeat the software checks, run these commands from the project root.
+On Windows, follow the [PowerShell software checks](WINDOWS.md#run-the-software-checks), including the Node-RED entry point for the six-resident test. With the standard launcher, run these commands from the project root.
 
 ```sh
 npm --prefix native run verify
@@ -134,7 +138,7 @@ npm --prefix native run build:web
 npm --prefix native run verify -- --gateway
 ```
 
-For the iPhone suite, start the desktop service and press **⌘U** in Xcode with a simulator selected. The live-connection case uses the service on port `8096`. If your phone cannot reach the room, use the host’s LAN address and check that both devices share the same network. If only Node-RED stops, the resident page stays open and reports paused updates until the gateway returns. If the Pi has no working I²C bus or calibration, washer 03 reports offline while the simulated washers are available. [Deployment and recovery notes](PROJECT_GUIDE.md)
+For the iPhone suite, start the desktop service and choose **Product → Test** in Xcode with an iPhone simulator selected. The live-connection case uses the service on port `8096`. If your phone cannot reach the room, use the host’s LAN address and check that both devices share the same network. If only Node-RED stops, the resident page stays open and reports paused updates until the gateway returns. If the Pi has no working I²C bus or calibration, washer 03 reports offline while the simulated washers are available. [Deployment and recovery notes](PROJECT_GUIDE.md)
 
 ## Find the implementation and submission files
 
@@ -146,7 +150,7 @@ For the iPhone suite, start the desktop service and press **⌘U** in Xcode with
 | Sensor processing and motor control | [Pi monitor](hardware/pi5/monitor.py), [ESP32 sketch](hardware/esp32/Esp32Actuator/Esp32Actuator.ino) |
 | Original hand-in and supporting material | [Submission ZIP](Group10_LaundryLoop_Code.zip), [original project guide](PROJECT_GUIDE.md), [hardware checksums](hardware/SHA256SUMS.txt) |
 
-To verify the original ZIP on macOS, run `shasum -a 256 Group10_LaundryLoop_Code.zip` from the download folder. The expected SHA-256 is shown below.
+Compare the SHA-256 of the downloaded submission ZIP with the value below. In PowerShell, run `Get-FileHash -Algorithm SHA256 .\Group10_LaundryLoop_Code.zip`. On a system with `sha256sum`, run `sha256sum Group10_LaundryLoop_Code.zip`.
 
 ```text
 276779a1a8fddc5c6bfceb600761d8383e0a7d9632ce8af3f8a4aa7e21f3e5a8
