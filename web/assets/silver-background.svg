@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="402" height="874" viewBox="0 0 402 874" preserveAspectRatio="none">
+  <!-- Extracted from the original November 23 Laundry Loop SVG. Only the vector material layers are included. -->
+  <defs>
+    <radialGradient id="Ambient-Caustic" cx="1.09" cy="0.24" r="0.63" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#C4D9E5" stop-opacity="0" />
+      <stop offset="0.65" stop-color="#C4D9E5" stop-opacity="0" />
+      <stop offset="0.76" stop-color="#E0F0F5" stop-opacity="0.04" />
+      <stop offset="0.84" stop-color="#C8E0EA" stop-opacity="0.16" />
+      <stop offset="0.89" stop-color="#E2EFF3" stop-opacity="0.27" />
+      <stop offset="0.923" stop-color="#D8E8EF" stop-opacity="0.12" />
+      <stop offset="0.99" stop-color="#BCD6E0" stop-opacity="0" />
+      <stop offset="1" stop-color="#BED0D9" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="background-silver-ink" x1="100" y1="0" x2="320" y2="874" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F2F2F0" />
+      <stop offset="0.16" stop-color="#C8CDD0" />
+      <stop offset="0.29" stop-color="#929DA4" />
+      <stop offset="0.42" stop-color="#596871" />
+      <stop offset="0.6" stop-color="#29363E" />
+      <stop offset="0.82" stop-color="#18242D" />
+      <stop offset="1" stop-color="#101923" />
+    </linearGradient>
+    <radialGradient id="bottom-glow" cx="407" cy="660" r="235" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#548292" stop-opacity="0.23" />
+      <stop offset="1" stop-color="#548292" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="top-light" cx="-7" cy="138" r="310" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F8F9F7" stop-opacity="0.69" />
+      <stop offset="1" stop-color="#F8F9F7" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <g id="01-Background-Silver-to-Ink">
+    <rect x="0" y="0" width="402" height="874" fill="url(#background-silver-ink)" id="Screen-Base" />
+    <rect x="0" y="0" width="402" height="874" fill="url(#top-light)" id="Screen-TopLight" />
+    <rect x="0" y="0" width="402" height="874" fill="url(#bottom-glow)" id="Screen-LowLight" />
+    <rect id="Ambient-Reflected-Arc" x="0.0" y="0.0" width="402.0" height="874.0" fill="url(#Ambient-Caustic)" />
+  </g>
+</svg>

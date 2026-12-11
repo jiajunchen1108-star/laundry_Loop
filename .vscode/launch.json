@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Launch phone demo",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/start.cjs",
+      "autoAttachChildProcesses": true,
+      "cwd": "${workspaceFolder}",
+      "args": ["--lan"],
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    }
+  ]
+}

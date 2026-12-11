@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="55" viewBox="141 784 120 55" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="Cloud-Rim" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.98" />
+      <stop offset="0.19" stop-color="#FFFFFF" stop-opacity="0.91" />
+      <stop offset="0.38" stop-color="#EDF7FF" stop-opacity="0.57" />
+      <stop offset="0.52" stop-color="#8CABB8" stop-opacity="0.42" />
+      <stop offset="0.74" stop-color="#D3E1EB" stop-opacity="0.61" />
+      <stop offset="0.94" stop-color="#FCFFFF" stop-opacity="0.97" />
+      <stop offset="1" stop-color="#D3E6ED" stop-opacity="0.8" />
+    </linearGradient>
+    <linearGradient id="Inner-Edge" x1="0" y1="0" x2="0.23" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#FAFDFF" stop-opacity="0.7" />
+      <stop offset="0.21" stop-color="#F9FEFF" stop-opacity="0.28" />
+      <stop offset="0.47" stop-color="#D6E7F1" stop-opacity="0.02" />
+      <stop offset="0.73" stop-color="#193745" stop-opacity="0.29" />
+      <stop offset="0.88" stop-color="#7493A1" stop-opacity="0.4" />
+      <stop offset="1" stop-color="#F9FFFF" stop-opacity="0.68" />
+    </linearGradient>
+  </defs>
+  <g id="Tab-Selected-Background-Glass-80" opacity=".8">
+    <rect x="142" y="785" width="118" height="53" rx="7" fill="none" stroke="url(#Cloud-Rim)" stroke-width="0.95" stroke-opacity="1" id="Tab-Selected-Background" ry="7" />
+    <rect id="Tab-Selected-Background-Inner-Edge" x="143.65" y="786.65" width="114.7" height="49.7" rx="5.35" ry="5.35" fill="none" stroke="url(#Inner-Edge)" stroke-width="1.0" />
+  </g>
+</svg>

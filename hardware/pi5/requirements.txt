@@ -1,0 +1,2 @@
+smbus2
+sparkfun-qwiic-nau7802

@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="55" viewBox="141 784 120 55" preserveAspectRatio="none">
+  <!-- Extracted from the original November 23 Laundry Loop SVG. Only the vector material layers are included. -->
+  <defs>
+    <linearGradient id="Cloud-Rim" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.98" />
+      <stop offset="0.19" stop-color="#FFFFFF" stop-opacity="0.91" />
+      <stop offset="0.38" stop-color="#EDF7FF" stop-opacity="0.57" />
+      <stop offset="0.52" stop-color="#8CABB8" stop-opacity="0.42" />
+      <stop offset="0.74" stop-color="#D3E1EB" stop-opacity="0.61" />
+      <stop offset="0.94" stop-color="#FCFFFF" stop-opacity="0.97" />
+      <stop offset="1" stop-color="#D3E6ED" stop-opacity="0.8" />
+    </linearGradient>
+    <linearGradient id="Dark-Band" x1="0.12" y1="0" x2="0.92" y2="0.95" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#E6F5FF" stop-opacity="0.16" />
+      <stop offset="0.11" stop-color="#F8FFFF" stop-opacity="0.06" />
+      <stop offset="0.34" stop-color="#F2FAFF" stop-opacity="0" />
+      <stop offset="0.58" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="0.7" stop-color="#ECF8FF" stop-opacity="0.09" />
+      <stop offset="0.77" stop-color="#F1FFFF" stop-opacity="0.18" />
+      <stop offset="0.84" stop-color="#F3FBFF" stop-opacity="0.015" />
+      <stop offset="1" stop-color="#D7EFF8" stop-opacity="0.07" />
+    </linearGradient>
+    <linearGradient id="Inner-Edge" x1="0" y1="0" x2="0.23" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#FAFDFF" stop-opacity="0.7" />
+      <stop offset="0.21" stop-color="#F9FEFF" stop-opacity="0.28" />
+      <stop offset="0.47" stop-color="#D6E7F1" stop-opacity="0.02" />
+      <stop offset="0.73" stop-color="#193745" stop-opacity="0.29" />
+      <stop offset="0.88" stop-color="#7493A1" stop-opacity="0.4" />
+      <stop offset="1" stop-color="#F9FFFF" stop-opacity="0.68" />
+    </linearGradient>
+    <linearGradient id="nav-active" x1="143" y1="777" x2="249" y2="842" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E6F7FE" stop-opacity="0.29" />
+      <stop offset="0.49" stop-color="#DCEEF5" stop-opacity="0.19" />
+      <stop offset="1" stop-color="#BDDAE6" stop-opacity="0.19" />
+    </linearGradient>
+  </defs>
+  <g id="Tab-Selected-Background-Glass-80" opacity=".8">
+    <rect x="142" y="785" width="118" height="53" rx="7" fill="url(#nav-active)" stroke="url(#Cloud-Rim)" stroke-width="0.95" stroke-opacity="1" id="Tab-Selected-Background" ry="7" />
+    <rect id="Tab-Selected-Background-Reflected-Light" x="142.8" y="785.8" width="116.4" height="51.4" rx="6.2" ry="6.2" fill="url(#Dark-Band)" />
+    <rect id="Tab-Selected-Background-Inner-Edge" x="143.65" y="786.65" width="114.7" height="49.7" rx="5.35" ry="5.35" fill="none" stroke="url(#Inner-Edge)" stroke-width="1.0" />
+  </g>
+</svg>

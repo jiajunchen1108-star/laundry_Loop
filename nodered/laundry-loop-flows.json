@@ -1,0 +1,1446 @@
+[
+  {
+    "id": "234a69c137e92b55",
+    "type": "tab",
+    "label": "Laundry Loop",
+    "disabled": false,
+    "info": "Serve the public room snapshot via GET /laundry/state or read it in the editor.",
+    "env": []
+  },
+  {
+    "id": "234a69c137e92b01",
+    "type": "http in",
+    "z": "234a69c137e92b55",
+    "name": "GET /laundry/state",
+    "url": "/laundry/state",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "234a69c137e92b03"
+      ]
+    ],
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92b02",
+    "type": "inject",
+    "z": "234a69c137e92b55",
+    "name": "Read current room",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 160,
+    "wires": [
+      [
+        "234a69c137e92b03"
+      ]
+    ],
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92b03",
+    "type": "function",
+    "z": "234a69c137e92b55",
+    "name": "Choose Laundry Loop address",
+    "func": "const origin = (env.get(\"LAUNDRY_MARK6_ORIGIN\") || \"http://127.0.0.1:8096\").trim();\nconst match = /^http:\\/\\/(127\\.0\\.0\\.1|localhost)(?::([1-9][0-9]{0,4}))?\\/?$/.exec(origin);\nif (!match || Number(match[2]) > 65535) {\n    msg.laundryError = \"invalidMark6Origin\";\n    return [null, msg];\n}\n\nmsg.url = `http://127.0.0.1${match[2] ? \":\" + match[2] : \"\"}/internal/public-state`;\nmsg.headers = { accept: \"application/json\" };\nmsg.requestTimeout = 4000;\nmsg.followRedirects = false;\ndelete msg.cookies;\ndelete msg.payload;\nreturn [msg, null];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 390,
+    "y": 100,
+    "wires": [
+      [
+        "234a69c137e92b04"
+      ],
+      [
+        "234a69c137e92b09"
+      ]
+    ],
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92b04",
+    "type": "http request",
+    "z": "234a69c137e92b55",
+    "name": "GET Laundry Loop public state",
+    "method": "GET",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": true,
+    "headers": [],
+    "x": 640,
+    "y": 100,
+    "wires": [
+      [
+        "234a69c137e92b05"
+      ]
+    ],
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92b05",
+    "type": "function",
+    "z": "234a69c137e92b55",
+    "name": "Public room snapshot",
+    "func": "const state = msg.payload;\nif (msg.statusCode !== 200 || !state || !Number.isFinite(state.now) ||\n        typeof state.roomName !== \"string\" || !Array.isArray(state.washers) ||\n        !state.washers.every(washer => washer && typeof washer.washerId === \"string\" &&\n            typeof washer.status === \"string\" && typeof washer.online === \"boolean\" &&\n            typeof washer.pickupDeadline === \"string\" && Number.isInteger(washer.minutesLeft) && washer.minutesLeft >= 0) ||\n        state.username !== null || !Array.isArray(state.sessions) || state.sessions.length) {\n    msg.laundryError = \"invalidMark6Response\";\n    return [null, null, msg];\n}\n\nconst timeFields = [\"lastSeenAt\", \"washEndsAt\", \"finishedAt\", \"deadlineAt\", \"startedAt\"];\nmsg.payload = {\n    username: null,\n    reservationBlockedUntil: null,\n    now: state.now,\n    roomName: state.roomName,\n    washers: state.washers.map(washer => {\n        const times = Object.fromEntries(timeFields.map(field => [field, washer[field] ?? null]));\n        return {\n            washerId: washer.washerId,\n            online: washer.online,\n            status: washer.status,\n            pickupDeadline: washer.pickupDeadline,\n            minutesLeft: washer.minutesLeft,\n            isMine: false,\n            loadWeightGrams: washer.loadWeightGrams ?? null,\n            ...times,\n            checkInExpiresAt: washer.checkInExpiresAt ?? null,\n            cycleKey: washer.cycleKey ?? null,\n            durationMinutes: washer.durationMinutes ?? null,\n            sessionId: null\n        };\n    }),\n    sessions: []\n};\nmsg.headers = { \"content-type\": \"application/json\", \"cache-control\": \"no-store\", \"access-control-allow-origin\": \"*\" };\nreturn msg.res ? [msg, null, null] : [null, msg, null];",
+    "outputs": 3,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 890,
+    "y": 100,
+    "wires": [
+      [
+        "234a69c137e92b06"
+      ],
+      [
+        "234a69c137e92b07"
+      ],
+      [
+        "234a69c137e92b09"
+      ]
+    ],
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92b06",
+    "type": "http response",
+    "z": "234a69c137e92b55",
+    "name": "Return JSON",
+    "statusCode": "",
+    "headers": {},
+    "x": 1140,
+    "y": 100,
+    "wires": [],
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92b07",
+    "type": "debug",
+    "z": "234a69c137e92b55",
+    "name": "Room snapshot / error",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1140,
+    "y": 190,
+    "wires": [],
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92b08",
+    "type": "catch",
+    "z": "234a69c137e92b55",
+    "name": "Laundry Loop network error",
+    "scope": [
+      "234a69c137e92b04"
+    ],
+    "uncaught": false,
+    "x": 390,
+    "y": 240,
+    "wires": [
+      [
+        "234a69c137e92b09"
+      ]
+    ],
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92b09",
+    "type": "function",
+    "z": "234a69c137e92b55",
+    "name": "Explain connection failure",
+    "func": "const error = msg.laundryError || \"mark6Unavailable\";\nconst messages = {\n    invalidMark6Origin: \"Set the server origin to the local Laundry Loop address.\",\n    invalidMark6Response: \"Check that the configured port serves the Laundry Loop /state endpoint.\",\n    mark6Unavailable: \"Start Laundry Loop and check the port printed in its terminal.\"\n};\nmsg.statusCode = 502;\nmsg.headers = { \"content-type\": \"application/json\", \"cache-control\": \"no-store\" };\nmsg.payload = { error, message: messages[error] };\nreturn msg.res ? [msg, null] : [null, msg];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 660,
+    "y": 240,
+    "wires": [
+      [
+        "234a69c137e92b06"
+      ],
+      [
+        "234a69c137e92b07"
+      ]
+    ],
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92c00",
+    "type": "tab",
+    "label": "Laundry Loop · Washer Controls",
+    "disabled": false,
+    "info": "Apply simulated wash and weight events from the editor, HTTP or MQTT. The Pi reports physical washer telemetry separately.",
+    "env": []
+  },
+  {
+    "id": "234a69c137e92c10",
+    "type": "group",
+    "name": "Washer 01 · test1",
+    "style": {
+      "stroke": "#a8bacb",
+      "fill": "#eef4f8",
+      "label": true,
+      "color": "#354b60"
+    },
+    "nodes": [
+      "234a69c137e92c12",
+      "234a69c137e92c13",
+      "234a69c137e92c14",
+      "234a69c137e92c15",
+      "234a69c137e92c11"
+    ],
+    "x": 54,
+    "y": 79,
+    "w": 274,
+    "h": 214,
+    "z": "234a69c137e92c00",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92c12",
+    "type": "inject",
+    "g": "234a69c137e92c10",
+    "name": "Start wash · 10 s",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"action\":\"start\",\"washerId\":\"01\",\"username\":\"test1\"}",
+    "payloadType": "json",
+    "x": 182,
+    "y": 120,
+    "wires": [
+      [
+        "234a69c137e92c11"
+      ]
+    ],
+    "z": "234a69c137e92c00",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92c13",
+    "type": "inject",
+    "g": "234a69c137e92c10",
+    "name": "Finish wash",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"action\":\"finish\",\"washerId\":\"01\"}",
+    "payloadType": "json",
+    "x": 182,
+    "y": 164,
+    "wires": [
+      [
+        "234a69c137e92c11"
+      ]
+    ],
+    "z": "234a69c137e92c00",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92c14",
+    "type": "inject",
+    "g": "234a69c137e92c10",
+    "name": "Report weight · 120 g",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"action\":\"weight\",\"loadWeightGrams\":120,\"washerId\":\"01\"}",
+    "payloadType": "json",
+    "x": 182,
+    "y": 208,
+    "wires": [
+      [
+        "234a69c137e92c11"
+      ]
+    ],
+    "z": "234a69c137e92c00",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92c15",
+    "type": "inject",
+    "g": "234a69c137e92c10",
+    "name": "Empty drum · 0 g",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"action\":\"weight\",\"loadWeightGrams\":0,\"washerId\":\"01\"}",
+    "payloadType": "json",
+    "x": 182,
+    "y": 252,
+    "wires": [
+      [
+        "234a69c137e92c11"
+      ]
+    ],
+    "z": "234a69c137e92c00",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92c11",
+    "type": "link out",
+    "g": "234a69c137e92c10",
+    "name": "Washer 01 command",
+    "mode": "link",
+    "links": [
+      "234a69c137e92c06"
+    ],
+    "x": 296,
+    "y": 186,
+    "wires": [],
+    "z": "234a69c137e92c00",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92c18",
+    "type": "group",
+    "name": "Washer 02 · test2",
+    "style": {
+      "stroke": "#a8bacb",
+      "fill": "#eef4f8",
+      "label": true,
+      "color": "#354b60"
+    },
+    "nodes": [
+      "234a69c137e92c1a",
+      "234a69c137e92c1b",
+      "234a69c137e92c1c",
+      "234a69c137e92c1d",
+      "234a69c137e92c19"
+    ],
+    "x": 374,
+    "y": 79,
+    "w": 274,
+    "h": 214,
+    "z": "234a69c137e92c00",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92c1a",
+    "type": "inject",
+    "g": "234a69c137e92c18",
+    "name": "Start wash · 10 s",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"action\":\"start\",\"washerId\":\"02\",\"username\":\"test2\"}",
+    "payloadType": "json",
+    "x": 502,
+    "y": 120,
+    "wires": [
+      [
+        "234a69c137e92c19"
+      ]
+    ],
+    "z": "234a69c137e92c00",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92c1b",
+    "type": "inject",
+    "g": "234a69c137e92c18",
+    "name": "Finish wash",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"action\":\"finish\",\"washerId\":\"02\"}",
+    "payloadType": "json",
+    "x": 502,
+    "y": 164,
+    "wires": [
+      [
+        "234a69c137e92c19"
+      ]
+    ],
+    "z": "234a69c137e92c00",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92c1c",
+    "type": "inject",
+    "g": "234a69c137e92c18",
+    "name": "Report weight · 120 g",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"action\":\"weight\",\"loadWeightGrams\":120,\"washerId\":\"02\"}",
+    "payloadType": "json",
+    "x": 502,
+    "y": 208,
+    "wires": [
+      [
+        "234a69c137e92c19"
+      ]
+    ],
+    "z": "234a69c137e92c00",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92c1d",
+    "type": "inject",
+    "g": "234a69c137e92c18",
+    "name": "Empty drum · 0 g",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"action\":\"weight\",\"loadWeightGrams\":0,\"washerId\":\"02\"}",
+    "payloadType": "json",
+    "x": 502,
+    "y": 252,
+    "wires": [
+      [
+        "234a69c137e92c19"
+      ]
+    ],
+    "z": "234a69c137e92c00",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92c19",
+    "type": "link out",
+    "g": "234a69c137e92c18",
+    "name": "Washer 02 command",
+    "mode": "link",
+    "links": [
+      "234a69c137e92c06"
+    ],
+    "x": 616,
+    "y": 186,
+    "wires": [],
+    "z": "234a69c137e92c00",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92c20",
+    "type": "group",
+    "name": "Washer 03 · HTTP device simulator",
+    "style": {
+      "stroke": "#a8bacb",
+      "fill": "#eef4f8",
+      "label": true,
+      "color": "#354b60"
+    },
+    "nodes": [
+      "234a69c137e92c22",
+      "234a69c137e92c23",
+      "234a69c137e92c24",
+      "234a69c137e92c25",
+      "234a69c137e92c21",
+      "234a69c137e92c27"
+    ],
+    "x": 694,
+    "y": 79,
+    "w": 596,
+    "h": 214,
+    "z": "234a69c137e92c00",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92c22",
+    "type": "inject",
+    "g": "234a69c137e92c20",
+    "name": "Start wash · 10 s",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"action\":\"start\",\"washerId\":\"03\"}",
+    "payloadType": "json",
+    "x": 822,
+    "y": 120,
+    "wires": [
+      [
+        "234a69c137e92c21"
+      ]
+    ],
+    "z": "234a69c137e92c00",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92c23",
+    "type": "inject",
+    "g": "234a69c137e92c20",
+    "name": "Finish wash",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"action\":\"finish\",\"washerId\":\"03\"}",
+    "payloadType": "json",
+    "x": 822,
+    "y": 164,
+    "wires": [
+      [
+        "234a69c137e92c21"
+      ]
+    ],
+    "z": "234a69c137e92c00",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92c24",
+    "type": "inject",
+    "g": "234a69c137e92c20",
+    "name": "Report weight · 120 g",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"action\":\"weight\",\"loadWeightGrams\":120,\"washerId\":\"03\"}",
+    "payloadType": "json",
+    "x": 822,
+    "y": 208,
+    "wires": [
+      [
+        "234a69c137e92c21"
+      ]
+    ],
+    "z": "234a69c137e92c00",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92c25",
+    "type": "inject",
+    "g": "234a69c137e92c20",
+    "name": "Empty drum · 0 g",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"action\":\"weight\",\"loadWeightGrams\":0,\"washerId\":\"03\"}",
+    "payloadType": "json",
+    "x": 822,
+    "y": 252,
+    "wires": [
+      [
+        "234a69c137e92c21"
+      ]
+    ],
+    "z": "234a69c137e92c00",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92c21",
+    "type": "function",
+    "z": "234a69c137e92c00",
+    "g": "234a69c137e92c20",
+    "name": "Prepare device report",
+    "func": "const port = Number(env.get(\"LAUNDRY_NODE_RED_PORT\") || 1886);\nmsg.url = \"http://127.0.0.1:\" + port + \"/laundry/device-events\";\nmsg.headers = { \"content-type\": \"application/json\" };\nmsg.requestTimeout = 5000;\nmsg.followRedirects = false;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1030,
+    "y": 186,
+    "wires": [
+      [
+        "234a69c137e92c27"
+      ]
+    ],
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92c27",
+    "type": "http request",
+    "name": "Send device event",
+    "method": "POST",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": true,
+    "headers": [],
+    "x": 1210,
+    "y": 186,
+    "wires": [
+      []
+    ],
+    "z": "234a69c137e92c00",
+    "g": "234a69c137e92c20",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92c06",
+    "type": "link in",
+    "name": "Washer commands",
+    "links": [
+      "234a69c137e92c11",
+      "234a69c137e92c19",
+      "234a69c137e92d0b"
+    ],
+    "x": 118,
+    "y": 380,
+    "wires": [
+      [
+        "234a69c137e92c01"
+      ]
+    ],
+    "z": "234a69c137e92c00",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92c28",
+    "type": "http in",
+    "z": "234a69c137e92c00",
+    "name": "POST /laundry/device-events",
+    "url": "/laundry/device-events",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 160,
+    "y": 330,
+    "wires": [
+      [
+        "234a69c137e92c01"
+      ]
+    ],
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92c01",
+    "type": "function",
+    "name": "Build control request",
+    "func": "const command = msg.payload;\nif (msg.req) {\n    const { headers, socket } = msg.req;\n    const localAddresses = [\"127.0.0.1\", \"::1\", \"::ffff:127.0.0.1\"];\n    const suffix = socket.localPort === 80 ? \"\" : \":\" + socket.localPort;\n    const localHosts = [\"127.0.0.1\", \"localhost\", \"[::1]\"].map(host => host + suffix);\n    if (!localAddresses.includes(socket.remoteAddress) || !localHosts.includes(headers.host) ||\n            headers.origin || headers[\"sec-fetch-site\"]) {\n        msg.statusCode = 403;\n        msg.controlError = \"deviceEventForbidden\";\n        return [null, msg];\n    }\n    if (headers[\"content-type\"]?.split(\";\")[0].trim().toLowerCase() !== \"application/json\") {\n        msg.statusCode = 415;\n        msg.controlError = \"jsonRequired\";\n        return [null, msg];\n    }\n}\n\nconst origin = (env.get(\"LAUNDRY_MARK6_ORIGIN\") || \"http://127.0.0.1:8096\").trim();\nconst host = /^http:\\/\\/(?:127\\.0\\.0\\.1|localhost)(?::([1-9][0-9]{0,4}))?\\/?$/.exec(origin);\nmsg.washerControl = { washerId: command && command.washerId, action: command && command.action };\nif (!host || Number(host[1]) > 65535) {\n    msg.controlError = \"invalidMark6Origin\";\n    return [null, msg];\n}\n\nmsg.url = \"http://127.0.0.1\" + (host[1] ? \":\" + host[1] : \"\") + \"/internal/washer-control\";\nmsg.headers = {\n    \"content-type\": \"application/json\",\n    \"accept\": \"application/json\",\n    \"x-laundry-mark6-control\": \"node-red\"\n};\nmsg.requestTimeout = 4000;\nmsg.followRedirects = false;\ndelete msg.cookies;\nreturn [msg, null];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 390,
+    "y": 380,
+    "wires": [
+      [
+        "234a69c137e92c02"
+      ],
+      [
+        "234a69c137e92c03"
+      ]
+    ],
+    "z": "234a69c137e92c00",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92c02",
+    "type": "http request",
+    "name": "Send to Laundry Loop",
+    "method": "POST",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": true,
+    "headers": [],
+    "x": 610,
+    "y": 380,
+    "wires": [
+      [
+        "234a69c137e92c03"
+      ]
+    ],
+    "z": "234a69c137e92c00",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92c03",
+    "type": "function",
+    "name": "Report washer status",
+    "func": "const { washerId, action } = msg.washerControl || {};\nconst state = msg.payload;\nmsg.headers = { \"content-type\": \"application/json\", \"cache-control\": \"no-store\" };\nconst washer = msg.statusCode === 200 && state && Array.isArray(state.washers)\n    ? state.washers.find(item => item && item.washerId === washerId) : null;\nif (washer) {\n    const labels = { Available: \"Available\", Unavailable: \"Unavailable\", \"Checked in\": \"Reserved\", Washing: \"Washing\", \"Awaiting pickup\": \"Ready for pickup\" };\n    const status = labels[washer.status] || washer.status;\n    const weight = Number.isFinite(washer.loadWeightGrams) ? \" · \" + washer.loadWeightGrams + \" g\" : \"\";\n    msg.topic = \"Washer \" + washerId + \" · \" + status + weight;\n    node.status({ fill: \"green\", shape: \"dot\", text: msg.topic });\n    msg.payload = { ok: true, action, washer };\n    return [msg, msg.res ? msg : null];\n}\n\nconst error = msg.controlError || (state && state.error) || (msg.error ? \"mark6Unavailable\" : \"invalidMark6Response\");\nconst messages = {\n    deviceEventForbidden: \"Send device reports from a local device process or serial bridge.\",\n    jsonRequired: \"Send device reports as application/json.\",\n    controlForbidden: \"Start Node-RED with the local settings included in this project.\",\n    invalidMark6Origin: \"Set the server origin to the local address shown in the Laundry Loop terminal.\",\n    invalidMark6Response: \"Check the port and make sure the Laundry Loop test server is running.\",\n    mark6Unavailable: \"Start Laundry Loop and check the port shown in its terminal.\",\n    hardwareWasher: \"This washer is connected to the Pi 5. Use the physical Start button and sensor readings.\",\n    washerUnavailable: \"The washer is reserved by another account or is currently unavailable.\",\n    reservationBlocked: \"New bookings are paused. Check the account’s reliability score for the unlock time.\",\n    pickupScoreTooLow: \"The account’s reliability score is too low to reserve a new washer.\",\n    washNotRunning: \"Start a wash before trying to finish it.\",\n    invalidControl: \"Check the command, account or weight.\",\n    cycleConflict: \"This command is unavailable in the current washer state.\",\n    unknownWasher: \"Washer not found.\"\n};\nconst message = messages[error] || \"Check the Laundry Loop address and the current washer status.\";\nmsg.topic = washerId ? \"Washer \" + washerId + \" · \" + message : message;\nnode.status({ fill: \"red\", shape: \"ring\", text: msg.topic });\nmsg.payload = { ok: false, washerId, action, error, message };\nif (!Number.isInteger(msg.statusCode) || msg.statusCode < 400 || msg.statusCode >= 600 ||\n        (!msg.controlError && !state?.error)) {\n    msg.statusCode = 502;\n}\nreturn [msg, msg.res ? msg : null];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 830,
+    "y": 380,
+    "wires": [
+      [
+        "234a69c137e92c04"
+      ],
+      [
+        "234a69c137e92c29"
+      ]
+    ],
+    "z": "234a69c137e92c00",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92c04",
+    "type": "debug",
+    "name": "Washer control result",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1070,
+    "y": 380,
+    "wires": [],
+    "z": "234a69c137e92c00",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92c05",
+    "type": "catch",
+    "name": "Laundry Loop connection error",
+    "scope": [
+      "234a69c137e92c02"
+    ],
+    "uncaught": false,
+    "x": 600,
+    "y": 445,
+    "wires": [
+      [
+        "234a69c137e92c03"
+      ]
+    ],
+    "z": "234a69c137e92c00",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92c29",
+    "type": "http response",
+    "z": "234a69c137e92c00",
+    "name": "Return device result",
+    "statusCode": "",
+    "headers": {},
+    "x": 1070,
+    "y": 440,
+    "wires": [],
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92d00",
+    "type": "tab",
+    "label": "Laundry Loop · MQTT",
+    "disabled": false,
+    "info": "Receive washer events from Mosquitto and publish indicator changes for each washer.",
+    "env": []
+  },
+  {
+    "id": "234a69c137e92d02",
+    "type": "comment",
+    "z": "234a69c137e92d00",
+    "name": "Washer 03 · device simulator",
+    "info": "Publish simulated start, finish and drum-weight events for washer 03.",
+    "x": 180,
+    "y": 45,
+    "wires": []
+  },
+  {
+    "id": "234a69c137e92d03",
+    "type": "inject",
+    "name": "Start wash · 10 s",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"action\":\"start\"}",
+    "payloadType": "json",
+    "x": 180,
+    "y": 100,
+    "wires": [
+      [
+        "234a69c137e92d07"
+      ]
+    ],
+    "z": "234a69c137e92d00",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92d04",
+    "type": "inject",
+    "name": "Finish wash",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"action\":\"finish\"}",
+    "payloadType": "json",
+    "x": 180,
+    "y": 145,
+    "wires": [
+      [
+        "234a69c137e92d07"
+      ]
+    ],
+    "z": "234a69c137e92d00",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92d05",
+    "type": "inject",
+    "name": "Report weight · 120 g",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"action\":\"weight\",\"loadWeightGrams\":120}",
+    "payloadType": "json",
+    "x": 180,
+    "y": 190,
+    "wires": [
+      [
+        "234a69c137e92d07"
+      ]
+    ],
+    "z": "234a69c137e92d00",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92d06",
+    "type": "inject",
+    "name": "Empty drum · 0 g",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"action\":\"weight\",\"loadWeightGrams\":0}",
+    "payloadType": "json",
+    "x": 180,
+    "y": 235,
+    "wires": [
+      [
+        "234a69c137e92d07"
+      ]
+    ],
+    "z": "234a69c137e92d00",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92d07",
+    "type": "mqtt out",
+    "z": "234a69c137e92d00",
+    "name": "Publish washer 03 event",
+    "topic": "laundry/mark6/washer/03/event",
+    "qos": "2",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "234a69c137e92d01",
+    "x": 490,
+    "y": 160,
+    "wires": [],
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92d08",
+    "type": "comment",
+    "z": "234a69c137e92d00",
+    "name": "Backend · device events",
+    "info": "Route MQTT washer events to the shared washer controls.",
+    "x": 180,
+    "y": 305,
+    "wires": []
+  },
+  {
+    "id": "234a69c137e92d09",
+    "type": "mqtt in",
+    "z": "234a69c137e92d00",
+    "name": "Subscribe to all washers",
+    "topic": "laundry/mark6/washer/+/event",
+    "qos": "2",
+    "datatype": "utf8",
+    "broker": "234a69c137e92d01",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "wires": [
+      [
+        "234a69c137e92d0a"
+      ]
+    ],
+    "x": 185,
+    "y": 370,
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92d0a",
+    "type": "function",
+    "z": "234a69c137e92d00",
+    "name": "Read MQTT device event",
+    "func": "if (msg.retain) return null;\n\nconst topic = /^laundry\\/mark6\\/washer\\/(0[1-3])\\/event$/.exec(msg.topic);\nif (!topic) return null;\n\nlet event;\ntry {\n    event = JSON.parse(msg.payload);\n} catch {\n    node.warn(\"Invalid JSON device event on \" + msg.topic);\n    return null;\n}\nif (!event || typeof event !== \"object\" || Array.isArray(event) ||\n        (event.washerId !== undefined && event.washerId !== topic[1])) {\n    node.warn(\"Invalid device event on \" + msg.topic);\n    return null;\n}\n\nmsg.payload = { ...event, washerId: topic[1] };\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "234a69c137e92d0b"
+      ]
+    ],
+    "x": 460,
+    "y": 370,
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92d0b",
+    "type": "link out",
+    "z": "234a69c137e92d00",
+    "name": "Apply shared washer controls",
+    "mode": "link",
+    "links": [
+      "234a69c137e92c06"
+    ],
+    "x": 660,
+    "y": 370,
+    "wires": [],
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92d0c",
+    "type": "comment",
+    "z": "234a69c137e92d00",
+    "name": "Backend · indicator commands",
+    "info": "Read the room and publish changed indicator states.",
+    "x": 205,
+    "y": 470,
+    "wires": []
+  },
+  {
+    "id": "234a69c137e92d0d",
+    "type": "status",
+    "z": "234a69c137e92d00",
+    "name": "Mosquitto connection",
+    "scope": [
+      "234a69c137e92d09"
+    ],
+    "wires": [
+      [
+        "234a69c137e92d0f",
+        "234a69c137e92d16"
+      ]
+    ],
+    "x": 190,
+    "y": 525,
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92d0e",
+    "type": "inject",
+    "z": "234a69c137e92d00",
+    "name": "Read the live room",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "1",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "wires": [
+      [
+        "234a69c137e92d0f"
+      ]
+    ],
+    "x": 190,
+    "y": 585,
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92d0f",
+    "type": "function",
+    "z": "234a69c137e92d00",
+    "name": "Check broker connection",
+    "func": "if (msg.status) {\n    const connected = msg.status.fill === \"green\" && msg.status.shape === \"dot\";\n    flow.set(\"mqttIndicators\", connected ? { connection: msg._msgid, request: 0 } : null);\n    return null;\n}\n\nconst watch = flow.get(\"mqttIndicators\");\nif (!watch) return null;\nwatch.request += 1;\nflow.set(\"mqttIndicators\", watch);\n\nconst port = Number(env.get(\"LAUNDRY_NODE_RED_PORT\") || 1886);\nreturn {\n    url: \"http://127.0.0.1:\" + port + \"/laundry/state\",\n    requestTimeout: 1800,\n    followRedirects: false,\n    indicatorWatch: { connection: watch.connection, request: watch.request }\n};",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "234a69c137e92d10"
+      ]
+    ],
+    "x": 465,
+    "y": 585,
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92d10",
+    "type": "http request",
+    "z": "234a69c137e92d00",
+    "name": "GET /laundry/state",
+    "method": "GET",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": true,
+    "headers": [],
+    "wires": [
+      [
+        "234a69c137e92d11"
+      ]
+    ],
+    "x": 735,
+    "y": 585,
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92d11",
+    "type": "function",
+    "z": "234a69c137e92d00",
+    "name": "Send only status changes",
+    "func": "const watch = flow.get(\"mqttIndicators\");\nconst ticket = msg.indicatorWatch;\nif (!watch || ticket?.connection !== watch.connection || ticket.request <= (watch.applied ?? 0)) return null;\n\nconst washers = msg.payload?.washers;\nif (msg.statusCode !== 200 || !Array.isArray(washers)) {\n    node.status({ fill: \"red\", shape: \"ring\", text: \"Waiting for Laundry Loop\" });\n    return null;\n}\n\nconst modes = { Available: \"READY\", \"Checked in\": \"READY\", Washing: \"WASHING\", \"Awaiting pickup\": \"PICKUP\" };\nconst previous = watch.published || {};\nconst commands = [];\nfor (const washer of washers) {\n    if (!/^0[1-3]$/.test(washer.washerId)) continue;\n    const indicator = washer.online ? (modes[washer.status] || \"DARK\") : \"DARK\";\n    const key = washer.status + \":\" + indicator;\n    if (previous[washer.washerId] === key) continue;\n\n    previous[washer.washerId] = key;\n    commands.push({\n        topic: \"laundry/mark6/washer/\" + washer.washerId + \"/indicator\",\n        payload: { washerId: washer.washerId, status: washer.status, indicator }\n    });\n}\nwatch.applied = ticket.request;\nwatch.published = previous;\nflow.set(\"mqttIndicators\", watch);\nnode.status({ fill: \"green\", shape: \"dot\", text: \"Watching live washer status\" });\nreturn commands.length ? [commands] : null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "234a69c137e92d12"
+      ]
+    ],
+    "x": 1000,
+    "y": 585,
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92d12",
+    "type": "mqtt out",
+    "z": "234a69c137e92d00",
+    "name": "Publish to washer indicator",
+    "topic": "",
+    "qos": "2",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "234a69c137e92d01",
+    "x": 1260,
+    "y": 585,
+    "wires": [],
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92d13",
+    "type": "catch",
+    "z": "234a69c137e92d00",
+    "name": "State request failed",
+    "scope": [
+      "234a69c137e92d10"
+    ],
+    "uncaught": false,
+    "wires": [
+      [
+        "234a69c137e92d11"
+      ]
+    ],
+    "x": 730,
+    "y": 645,
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92d14",
+    "type": "comment",
+    "z": "234a69c137e92d00",
+    "name": "Washer 03 · indicator simulator",
+    "info": "Display the indicator command received by washer 03.",
+    "x": 195,
+    "y": 745,
+    "wires": []
+  },
+  {
+    "id": "234a69c137e92d15",
+    "type": "mqtt in",
+    "z": "234a69c137e92d00",
+    "name": "Subscribe to washer 03 indicator",
+    "topic": "laundry/mark6/washer/03/indicator",
+    "qos": "2",
+    "datatype": "json",
+    "broker": "234a69c137e92d01",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "wires": [
+      [
+        "234a69c137e92d16"
+      ]
+    ],
+    "x": 205,
+    "y": 810,
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92d16",
+    "type": "function",
+    "z": "234a69c137e92d00",
+    "name": "Show washer 03 indicator",
+    "func": "if (msg.status) {\n    const text = msg.status.fill === \"green\" ? \"Waiting for first command\" : \"Broker disconnected\";\n    node.status({ fill: \"grey\", shape: \"ring\", text });\n    return null;\n}\n\nconst colors = { READY: \"green\", WASHING: \"blue\", PICKUP: \"yellow\", DARK: \"grey\" };\nconst indicator = msg.payload?.indicator;\nif (msg.retain || !Object.hasOwn(colors, indicator)) return null;\nnode.status({ fill: colors[indicator], shape: \"dot\", text: indicator });\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "wires": [
+      [
+        "234a69c137e92d17"
+      ]
+    ],
+    "x": 480,
+    "y": 810,
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92d17",
+    "type": "debug",
+    "z": "234a69c137e92d00",
+    "name": "Washer 03 indicator command",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 740,
+    "y": 810,
+    "wires": [],
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92d01",
+    "type": "mqtt-broker",
+    "name": "Local Mosquitto",
+    "broker": "127.0.0.1",
+    "port": "18886",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": "",
+    "info": ""
+  },
+  {
+    "id": "234a69c137e92e00",
+    "type": "tab",
+    "label": "Laundry Loop · Resident Gateway",
+    "disabled": false,
+    "info": "Forward the app's state requests and resident actions to the room service, preserving HTTP status and session cookies."
+  },
+  {
+    "id": "234a69c137e92e01",
+    "type": "http in",
+    "z": "234a69c137e92e00",
+    "name": "Read resident state",
+    "url": "/laundry/resident",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 150,
+    "y": 80,
+    "wires": [
+      [
+        "234a69c137e92e03"
+      ]
+    ]
+  },
+  {
+    "id": "234a69c137e92e02",
+    "type": "http in",
+    "z": "234a69c137e92e00",
+    "name": "Resident actions",
+    "url": "/laundry/resident",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 150,
+    "y": 140,
+    "wires": [
+      [
+        "234a69c137e92e03"
+      ]
+    ]
+  },
+  {
+    "id": "234a69c137e92e03",
+    "type": "function",
+    "z": "234a69c137e92e00",
+    "name": "Forward to Laundry Loop",
+    "func": "const headers = msg.req.headers;\nconst key = env.get(\"LAUNDRY_RESIDENT_GATEWAY_KEY\");\nconst target = headers[\"x-laundry-mark6-target\"];\nconst method = msg.req.method;\nconst origin = (env.get(\"LAUNDRY_MARK6_ORIGIN\") || \"http://127.0.0.1:8096\").trim();\nif (!key || headers[\"x-laundry-mark6-gateway-key\"] !== key) {\n    msg.statusCode = 403;\n    msg.headers = { \"content-type\": \"application/json\" };\n    msg.payload = '{\"error\":\"invalidRequest\"}';\n    return [null, msg];\n}\nif (!/^http:\\/\\/127\\.0\\.0\\.1:[1-9][0-9]{0,4}$/.test(origin) || !/^\\/[A-Za-z0-9_/-]+$/.test(target)) {\n    msg.statusCode = 502;\n    msg.headers = { \"content-type\": \"application/json\" };\n    msg.payload = '{\"error\":\"nodeRedUnavailable\"}';\n    return [null, msg];\n}\nmsg.method = method;\nmsg.url = origin + \"/internal/resident\" + target;\nmsg.residentAction = method + \" \" + target;\nmsg.headers = {\n    \"x-laundry-mark6-via\": \"node-red\",\n    \"x-laundry-mark6-gateway-key\": key,\n    \"x-laundry-mark6-authority\": headers[\"x-laundry-mark6-authority\"],\n    \"x-laundry-mark6-client-address\": headers[\"x-laundry-mark6-client-address\"],\n};\nfor (const name of [\"cookie\", \"origin\", \"sec-fetch-site\", \"content-type\"]) {\n    if (headers[name]) msg.headers[name] = headers[name];\n}\ndelete msg.cookies;\nif (method === \"GET\") delete msg.payload;\nmsg.followRedirects = false;\nmsg.requestTimeout = 2500;\nreturn [msg, null];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 385,
+    "y": 80,
+    "wires": [
+      [
+        "234a69c137e92e04"
+      ],
+      [
+        "234a69c137e92e06"
+      ]
+    ]
+  },
+  {
+    "id": "234a69c137e92e05",
+    "type": "function",
+    "z": "234a69c137e92e00",
+    "name": "Return status and session",
+    "func": "const responseHeaders = msg.headers ?? {};\nlet snapshot;\nif (Number.isInteger(msg.statusCode) && responseHeaders[\"content-type\"]?.startsWith(\"application/json\")) {\n    try { snapshot = JSON.parse(msg.payload); } catch {}\n}\nmsg.headers = { \"content-type\": \"application/json; charset=utf-8\", \"cache-control\": \"no-store\" };\nif (snapshot) {\n    for (const name of [\"set-cookie\", \"retry-after\"]) {\n        if (responseHeaders[name]) msg.headers[name] = responseHeaders[name];\n    }\n} else {\n    msg.statusCode = 502;\n    msg.payload = '{\"error\":\"nodeRedUnavailable\"}';\n}\ndelete msg.cookies;\ndelete msg.responseCookies;\nnode.status({\n    fill: msg.statusCode < 400 ? \"green\" : \"red\",\n    shape: \"dot\",\n    text: msg.residentAction + \" · \" + (snapshot?.username ?? (msg.statusCode < 400 ? \"Guest\" : msg.statusCode)),\n});\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 870,
+    "y": 80,
+    "wires": [
+      [
+        "234a69c137e92e06"
+      ]
+    ]
+  },
+  {
+    "id": "234a69c137e92e04",
+    "type": "http request",
+    "z": "234a69c137e92e00",
+    "name": "Laundry Loop resident API",
+    "method": "use",
+    "ret": "txt",
+    "paytoqs": "ignore",
+    "url": "",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": true,
+    "headers": [],
+    "x": 620,
+    "y": 80,
+    "wires": [
+      [
+        "234a69c137e92e05"
+      ]
+    ]
+  },
+  {
+    "id": "234a69c137e92e07",
+    "type": "catch",
+    "z": "234a69c137e92e00",
+    "name": "Laundry Loop unavailable",
+    "scope": [
+      "234a69c137e92e04"
+    ],
+    "uncaught": false,
+    "x": 620,
+    "y": 145,
+    "wires": [
+      [
+        "234a69c137e92e05"
+      ]
+    ]
+  },
+  {
+    "id": "234a69c137e92e06",
+    "type": "http response",
+    "z": "234a69c137e92e00",
+    "name": "Return to the App",
+    "statusCode": "",
+    "headers": {},
+    "x": 1110,
+    "y": 100,
+    "wires": []
+  }
+]

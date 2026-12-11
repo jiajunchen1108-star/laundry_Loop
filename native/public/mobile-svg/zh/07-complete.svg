@@ -1,0 +1,240 @@
+<!-- Chinese reference illustration for the complete screen. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="402" height="874" viewBox="0 0 402 874" preserveAspectRatio="xMidYMin meet" lang="zh" role="group" aria-labelledby="page-title page-desc" font-family="Inter, Arial, PingFang SC, Microsoft YaHei, sans-serif" style="display:block;max-width:100%;height:auto;margin:0 auto"> 
+  <h:meta xmlns:h="http://www.w3.org/1999/xhtml" name="viewport" content="width=device-width, initial-scale=1"/> 
+  <style>@media (pointer: coarse) and (max-width: 600px) { svg:root { width: 100%; } }</style> 
+  <title id="page-title">已取衣 · Laundry Loop</title> 
+  <desc id="page-desc">本页是可编辑的手机界面示例。画板上的时间为固定示例，运行程序会按实际时间更新。</desc> 
+  <defs> 
+    <linearGradient id="mist" x1="0%" y1="0%" x2="35%" y2="100%"> 
+      <stop offset="0%" stop-color="#E2EAF1"/> 
+      <stop offset="47%" stop-color="#CDD9E5"/> 
+      <stop offset="100%" stop-color="#A6BAD0"/> 
+    </linearGradient> 
+    <linearGradient id="glint" x1="0%" x2="100%" y1="0%" y2="0%"> 
+      <stop offset="0%" stop-color="#F3F7FB" stop-opacity="0"/> 
+      <stop offset="50%" stop-color="#F3F7FB" stop-opacity="0.3"/> 
+      <stop offset="100%" stop-color="#F3F7FB" stop-opacity="0"/> 
+    </linearGradient> 
+  </defs> 
+  <g id="layer-1" data-name="雾霾蓝水纹背景" aria-label="雾霾蓝水纹背景"> 
+    <rect x="0" y="0" width="402" height="874" fill="url(#mist)"/> 
+    <path d="M270 -20C210 138 203 242 221 334S357 543 402 693L414 713C385 609 281 474 248 345S243 108 289 -20Z" fill="url(#glint)"/> 
+  </g> 
+  <g transform="translate(0,-30)"> 
+    <g id="layer-2" data-name="品牌、语言切换和演示设置" aria-label="品牌、语言切换和演示设置"> 
+      <path transform="translate(20 52) scale(1)" d="m9.5 15.9-1.9 1.9a3.5 3.5 0 0 1-5-5l6.4-6.4a3.5 3.5 0 0 1 5 0 M14.4 7.8l2.1-2a3.5 3.5 0 1 1 5 5L15 17.4a3.5 3.5 0 0 1-5 0 M7.8 15.7l8.7-8.7" fill="none" stroke="#293949" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/> 
+      <text x="52" y="72" font-size="18" fill="#293949" font-weight="710">Laundry Loop</text> 
+      <rect x="240" y="46" width="88" height="34" rx="17" fill="#E7EDF3" stroke="#F3F7FA" stroke-width="1"/> 
+      <rect x="243" y="49" width="38" height="28" rx="14" fill="#425B72"/> 
+      <text x="262" y="68" font-size="13" fill="#FFFFFF" font-weight="650" text-anchor="middle">中</text> 
+      <a href="../zh/07-complete.svg" xlink:href="../zh/07-complete.svg" aria-label="切换语言"> 
+        <rect x="240" y="41" width="44" height="44" fill="transparent" pointer-events="all"/> 
+      </a> 
+      <text x="306" y="68" font-size="13" fill="#405366" font-weight="650" text-anchor="middle">EN</text> 
+      <a href="../en/07-complete.svg" xlink:href="../en/07-complete.svg" aria-label="切换语言"> 
+        <rect x="284" y="41" width="44" height="44" fill="transparent" pointer-events="all"/> 
+      </a> 
+      <circle cx="361" cy="63" r="18" fill="#EFF3F8" stroke="#F6F8FA" stroke-width="1"/> 
+      <path transform="translate(351 53) scale(0.833)" d="M5 16h14l-2-3v-3a5 5 0 0 0-10 0v3z M10 19a2 2 0 0 0 4 0" fill="none" stroke="#293949" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/> 
+      <a href="10-settings.svg" xlink:href="10-settings.svg" aria-label="课堂演示与联调"> 
+        <rect x="339" y="41" width="44" height="44" fill="transparent" pointer-events="all"/> 
+      </a> 
+    </g> 
+    <g id="layer-3" data-name="页面标题和地点" aria-label="页面标题和地点"> 
+      <text x="20" y="121" font-size="31" fill="#293949" font-weight="730" letter-spacing="-0.6">我的洗衣</text> 
+      <path transform="translate(21 137) scale(0.583)" d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0z M14.1 10a2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 0 1 4.2 0z" fill="none" stroke="#405366" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/> 
+      <text x="40" y="149" font-size="13" fill="#405366" font-weight="500">宿舍共享洗衣房</text> 
+      <text x="381" y="149" font-size="13" fill="#405366" font-weight="500" text-anchor="end">11月27日 · 周五</text> 
+    </g> 
+    <g id="layer-4" data-name="当前设备 / Washer status" aria-label="当前设备 / Washer status"> 
+      <rect x="20" y="166" width="362" height="184" rx="22" fill="#EFF3F8" stroke="#F8FAFC" stroke-width="1"/> 
+      <text x="40" y="197" font-size="13" fill="#405366" font-weight="700" letter-spacing="0.6">01 号洗衣机</text> 
+      <text x="40" y="236" font-size="27" fill="#293949" font-weight="750">已取衣</text> 
+      <circle cx="45" cy="259" r="4.2" fill="#285F49"/> 
+      <text x="57" y="264" font-size="14" fill="#405366" font-weight="550">16:24 已确认取衣</text> 
+      <svg x="271" y="178" width="88" height="99" viewBox="0 0 120 135" preserveAspectRatio="xMidYMid meet" aria-label="共享洗衣房设备插图">
+  <title id="washer-title">银灰色滚筒洗衣机</title>
+  <desc id="washer-desc">原 UI 设计中的单台前置洗衣机，配有拉丝金属面板、液晶屏和深色玻璃舱门。</desc>
+  <!-- UI source: Laundry-Loop-EN.svg / Editable-Washer-Product. -->
+  <g id="Editable-Washer-Product" transform="translate(-8.2 1.2) scale(.62)">
+    <defs>
+      <linearGradient id="wm-face" x1="0%" y1="0%" x2="100%" y2="16%" gradientUnits="objectBoundingBox">
+        <stop offset="0%" stop-color="#A3B0B6"/>
+        <stop offset="4%" stop-color="#D4DCDD"/>
+        <stop offset="19%" stop-color="#F4F6F2"/>
+        <stop offset="52%" stop-color="#D9DEDC"/>
+        <stop offset="82%" stop-color="#AAB4B8"/>
+        <stop offset="98%" stop-color="#BBC5C8"/>
+        <stop offset="100%" stop-color="#808F96"/>
+      </linearGradient>
+      <linearGradient id="wm-top" x2="77%" y2="100%">
+        <stop offset="0%" stop-color="#FBFCF8"/>
+        <stop offset="45%" stop-color="#CAD2D2"/>
+        <stop offset="100%" stop-color="#E8EBE7"/>
+      </linearGradient>
+      <linearGradient id="wm-side" x1="0%" y1="0%" x2="100%" y2="40%">
+        <stop offset="0%" stop-color="#77858B"/>
+        <stop offset="17%" stop-color="#B8C1C3"/>
+        <stop offset="43%" stop-color="#8C9A9F"/>
+        <stop offset="100%" stop-color="#5F6D74"/>
+      </linearGradient>
+      <linearGradient id="wm-chrome" x1="12%" y1="0%" x2="87%" y2="100%">
+        <stop offset="0%" stop-color="#4F5F66"/>
+        <stop offset="10%" stop-color="#C5D2D3"/>
+        <stop offset="23%" stop-color="#FEFFFE"/>
+        <stop offset="37%" stop-color="#89999F"/>
+        <stop offset="53%" stop-color="#33414A"/>
+        <stop offset="68%" stop-color="#7B8B93"/>
+        <stop offset="84%" stop-color="#F0F0E7"/>
+        <stop offset="95%" stop-color="#657680"/>
+        <stop offset="100%" stop-color="#C4CDCD"/>
+      </linearGradient>
+      <linearGradient id="wm-panel" x2="20%" y2="100%">
+        <stop offset="0%" stop-color="#F6F7F1"/>
+        <stop offset="46%" stop-color="#D9DFDD"/>
+        <stop offset="98%" stop-color="#AAB5B9"/>
+        <stop offset="100%" stop-color="#87959C"/>
+      </linearGradient>
+      <linearGradient id="wm-dial" x2="80%" y2="77%">
+        <stop offset="0%" stop-color="#F9F9F2"/>
+        <stop offset="36%" stop-color="#BEC8CA"/>
+        <stop offset="65%" stop-color="#788990"/>
+        <stop offset="100%" stop-color="#DDE4DF"/>
+      </linearGradient>
+      <radialGradient id="wm-glass" cx="66%" cy="62%" r="74%">
+        <stop offset="0%" stop-color="#3F5156"/>
+        <stop offset="55%" stop-color="#26373D"/>
+        <stop offset="100%" stop-color="#0B151C"/>
+      </radialGradient>
+      <linearGradient id="wm-glint" x2="71%" y2="100%">
+        <stop offset="0%" stop-color="#E8F5F7" stop-opacity=".70"/>
+        <stop offset="40%" stop-color="#B8D5E1" stop-opacity=".22"/>
+        <stop offset="100%" stop-color="#A1B9C6" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="wm-shadow">
+        <stop offset="0%" stop-color="#0D1C23" stop-opacity=".48"/>
+        <stop offset="50%" stop-color="#132329" stop-opacity=".28"/>
+        <stop offset="85%" stop-color="#192C31" stop-opacity=".08"/>
+        <stop offset="100%" stop-color="#162A30" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <g id="wm-ground-shadow">
+      <ellipse cx="110" cy="190" rx="91" ry="10" fill="url(#wm-shadow)"/>
+      <ellipse cx="101" cy="188" rx="70" ry="3" fill="url(#wm-shadow)"/>
+    </g>
+    <g id="wm-feet" fill="#445158">
+      <rect x="33" y="180" width="17" height="8" rx="2"/>
+      <rect x="144" y="180" width="16" height="8" rx="2"/>
+      <path d="M175 166h11v6l-11 6z"/>
+    </g>
+    <g id="wm-metal-housing">
+      <path d="M26 26.5 48.8 15.4q2.2-1.2 5.5-1.2h131q3.7 0 5.1 2.3l-24.1 13.9z" fill="url(#wm-top)" stroke="#8E9B9F" stroke-width=".7"/>
+      <path d="M165.1 28.2 190.3 16.5q1.3.6 1.3 3.4v144.5q0 3-2.7 5.3l-22.8 15.1z" fill="url(#wm-side)" stroke="#76858B" stroke-width=".7"/>
+      <path d="M169.5 37.4 187.8 28M169.6 38.6l18.2-9.5M187.9 41.5v113.2q0 2.5-2 4.1l-11 7.5" stroke="#C3CECE" stroke-opacity=".36" stroke-width=".8"/>
+      <path d="m180.8 52.3 1.7-1.0v92.5l-1.7 1.1zm-5.2 2.9 1.5-.9v92.5l-1.5 1.1z" fill="#A1AFB2" fill-opacity=".7"/>
+      <rect x="25" y="25.5" width="142.3" height="159.7" rx="4.4" fill="url(#wm-face)" stroke="#89979C" stroke-width=".8"/>
+      <path d="M27.1 30v148.3m2 4.1h132.5" stroke="#F4F5EF" stroke-opacity=".8" stroke-width=".85"/>
+      <path d="M166 31v148.7q0 3.5-2.7 4.2" stroke="#70818A" stroke-width=".9"/>
+    </g>
+    <g id="wm-controls">
+      <path d="M25.8 30q0-3.6 4-3.6h133q3.5 0 3.5 3.5v23H25.8Z" fill="url(#wm-panel)"/>
+      <path d="M26 52.7h140.1" stroke="#89969A" stroke-width="1"/>
+      <path d="M26 54.1h140.1" stroke="#F1F3EC" stroke-width="1"/>
+      <rect x="30.6" y="31.5" width="41.8" height="13.2" rx="1.4" fill="url(#wm-face)" stroke="#92A0A5" stroke-width=".65"/>
+      <path d="M42.7 42.3h18.4q-.4 1.1-2.4 1.1h-14q-1.7 0-2-1.1z" fill="#89969A"/>
+      <ellipse cx="98.6" cy="40.1" rx="9.5" ry="9.1" fill="#6F7D84"/>
+      <ellipse cx="98.4" cy="39.5" rx="8.8" ry="8.7" fill="url(#wm-dial)" stroke="#E3E9E1" stroke-width=".7"/>
+      <path d="m98.7 33 .8 2.3" stroke="#6E8086" stroke-width="1" stroke-linecap="round"/>
+      <rect x="120" y="34" width="34.7" height="10.7" rx="1.7" fill="#27353B" stroke="#839398" stroke-width=".6"/>
+      <path d="M122.2 36h30.1" stroke="#778D99" stroke-width=".5"/>
+      <g fill="#AEC8C4">
+        <rect x="141.7" y="39" width="2" height="1.2" rx=".4"/>
+        <rect x="145" y="39" width="2" height="1.2" rx=".4"/>
+        <rect x="148.3" y="39" width="2" height="1.2" rx=".4"/>
+      </g>
+    </g>
+    <g id="wm-door-assembly">
+      <ellipse cx="96" cy="112.4" rx="51.2" ry="52.3" fill="#7B888D"/>
+      <ellipse cx="96" cy="111.3" rx="50.7" ry="51.8" fill="url(#wm-chrome)" stroke="#F0F2EA" stroke-width="1"/>
+      <ellipse cx="96" cy="111.4" rx="45.4" ry="46.4" fill="#54636A" stroke="#2C3C45" stroke-width="1.1"/>
+      <ellipse cx="96" cy="111.4" rx="43.8" ry="44.7" fill="url(#wm-chrome)" stroke="#DBE3E0" stroke-width=".8"/>
+      <ellipse cx="96" cy="111.8" rx="39.8" ry="40.8" fill="url(#wm-glass)" stroke="#11222B" stroke-width="1.6"/>
+      <path d="M61.5 112.9c2.8 16.3 10.9 25.4 23 29.6 12.5 4.4 26.9 1 37.9-9.2 7.3-7 10.8-18.1 10.3-29.4-3.1 9.6-10.2 16.8-22.1 20.1-19.4 5.4-35.9-3.6-49.1-11.1Z" fill="#829096" fill-opacity=".23"/>
+      <path d="M70 127.7c8.2 10.3 18.3 15.6 31.7 14.9 12.6-.9 21.1-7.1 26.6-15.6" stroke="#87969B" stroke-opacity=".41" stroke-width="1"/>
+      <path d="M58.6 106.8c1.2-17.9 15.9-33.3 35.6-34.9 13-.8 20 2.9 27.6 8.8-9.7-2.4-16.9-1.4-27.3 3.4-10.8 5.2-19.6 17.2-26.7 27.7-3.3 4.9-5.6 4.6-9.2-5z" fill="url(#wm-glint)"/>
+      <path d="M61.3 92.9c4.5-9.9 10.7-16.1 21.4-19.5" stroke="#E4F0EE" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M136.2 92.4c6 9.9 6.4 25.2.3 38" stroke="#F0F3EE" stroke-opacity=".67" stroke-width="1.3" stroke-linecap="round"/>
+    </g>
+    <g id="wm-lower-panel">
+      <rect x="132.4" y="162.2" width="22.1" height="14.3" rx="2.6" fill="none" stroke="#8C9CA2" stroke-width=".65"/>
+      <path d="M137.5 165h6.1" stroke="#8A999E" stroke-width=".8" stroke-linecap="round"/>
+      <path d="M30 179.8h131" stroke="#BAC4C4" stroke-width=".7"/>
+    </g>
+  </g>
+</svg> 
+      <line x1="40" y1="285" x2="362" y2="285" stroke="#92A4B6" stroke-width="1" stroke-linecap="round"/> 
+      <line x1="197" y1="297" x2="197" y2="333" stroke="#92A4B6" stroke-width="1" stroke-linecap="round"/> 
+      <text x="40" y="307" font-size="13" fill="#405366" font-weight="550">洗涤程序</text> 
+      <text x="40" y="331" font-size="17" fill="#293949" font-weight="650">标准洗</text> 
+      <text x="219" y="307" font-size="13" fill="#405366" font-weight="550">洗涤时长</text> 
+      <text x="219" y="331" font-size="17" fill="#293949" font-weight="650">40 分钟</text> 
+    </g> 
+    <g id="layer-5" data-name="取衣结果 / Pickup result" aria-label="取衣结果 / Pickup result"> 
+      <rect x="20" y="367" width="362" height="139" rx="22" fill="#B8C9DA" stroke="#92A4B6" stroke-width="1"/> 
+      <path transform="translate(41 385) scale(0.792)" d="m4 12 5 5L20 6" fill="none" stroke="#285F49" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/> 
+      <text x="66" y="401" font-size="13" fill="#405366" font-weight="550">取衣结果</text> 
+      <text x="40" y="449" font-size="26" fill="#293949" font-weight="700">按时取衣</text> 
+      <text x="40" y="476" font-size="13" fill="#405366" font-weight="550">已记入洗衣记录</text> 
+      <line x1="231" y1="426" x2="231" y2="480" stroke="#92A4B6" stroke-width="1" stroke-linecap="round"/> 
+      <text x="252" y="448" font-size="24" fill="#293949" font-weight="700">4 分钟</text> 
+      <text x="252" y="476" font-size="13" fill="#405366" font-weight="550">洗完至取衣</text> 
+    </g> 
+    <g id="layer-6" data-name="本次进度 / Wash timeline" aria-label="本次进度 / Wash timeline"> 
+      <rect x="20" y="522" width="362" height="116" rx="22" fill="#B8C9DA" stroke="#92A4B6" stroke-width="1"/> 
+      <text x="40" y="553" font-size="18" fill="#293949" font-weight="700">本次进度</text> 
+      <line x1="75" y1="575" x2="194" y2="575" stroke="#92A4B6" stroke-width="2" stroke-linecap="round"/> 
+      <line x1="208" y1="575" x2="326" y2="575" stroke="#92A4B6" stroke-width="2" stroke-linecap="round"/> 
+      <circle cx="68" cy="575" r="6.5" fill="#425B72" stroke="#425B72" stroke-width="2"/> 
+      <path d="M65.0 575 l2 2 4 -4" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/> 
+      <text x="68" y="602" font-size="14" fill="#293949" font-weight="600" text-anchor="middle">开始洗涤</text> 
+      <text x="68" y="623" font-size="13" fill="#405366" font-weight="500" text-anchor="middle">15:40</text> 
+      <circle cx="201" cy="575" r="6.5" fill="#425B72" stroke="#425B72" stroke-width="2"/> 
+      <path d="M198.0 575 l2 2 4 -4" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/> 
+      <text x="201" y="602" font-size="14" fill="#293949" font-weight="600" text-anchor="middle">洗涤完成</text> 
+      <text x="201" y="623" font-size="13" fill="#405366" font-weight="500" text-anchor="middle">16:20</text> 
+      <circle cx="333" cy="575" r="6.5" fill="#425B72" stroke="#425B72" stroke-width="2"/> 
+      <path d="M330.0 575 l2 2 4 -4" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/> 
+      <text x="333" y="602" font-size="14" fill="#293949" font-weight="600" text-anchor="middle">确认取衣</text> 
+      <text x="333" y="623" font-size="13" fill="#405366" font-weight="500" text-anchor="middle">16:24</text> 
+    </g> 
+    <g id="layer-7" data-name="查看我的记录" aria-label="查看我的记录"> 
+      <rect x="20" y="660" width="362" height="56" rx="17" fill="#425B72" stroke="#425B72" stroke-width="1"/> 
+      <text x="39" y="694" font-size="16" fill="#FFFFFF" font-weight="650">查看我的记录</text> 
+      <path transform="translate(343 677.5) scale(0.875)" d="M3 12h16m-6-6 6 6-6 6" fill="none" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/> 
+      <a href="08-history.svg" xlink:href="08-history.svg" aria-label="查看我的记录"> 
+        <rect x="20" y="660" width="362" height="56" fill="transparent" pointer-events="all"/> 
+      </a> 
+    </g> 
+  </g> 
+  <g transform="translate(0,11)"> 
+    <g id="layer-8" data-name="底部导航" aria-label="底部导航"> 
+      <rect x="20" y="787" width="362" height="62" rx="20" fill="#D9E2EC" stroke="#EEF3F7" stroke-width="1"/> 
+      <path transform="translate(74.5 799) scale(0.75)" d="M4 20V4h12v16M2 20h20M16 10h4v10M8 8h1M12 8h1M8 12h1M12 12h1M9 20v-4h3v4" fill="none" stroke="#405366" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/> 
+      <text x="83.5" y="835" font-size="12.5" fill="#405366" font-weight="650" text-anchor="middle">洗衣房</text> 
+      <a href="01-room.svg" xlink:href="01-room.svg" aria-label="洗衣房"> 
+        <rect x="25" y="791" width="116" height="54" fill="transparent" pointer-events="all"/> 
+      </a> 
+      <rect x="143" y="792" width="116" height="52" rx="15" fill="#425B72"/> 
+      <path transform="translate(192.5 799) scale(0.75)" d="M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M4 8h16M7 5.5h2M15.5 5.5h.5M16.6 14.2a4.6 4.6 0 1 1-9.2 0 4.6 4.6 0 0 1 9.2 0z" fill="none" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/> 
+      <text x="201.5" y="835" font-size="12.5" fill="#FFFFFF" font-weight="650" text-anchor="middle">我的洗衣</text> 
+      <a href="03-idle.svg" xlink:href="03-idle.svg" aria-label="我的洗衣"> 
+        <rect x="143" y="791" width="116" height="54" fill="transparent" pointer-events="all"/> 
+      </a> 
+      <path transform="translate(310.5 799) scale(0.75)" d="M3.2 12a8.8 8.8 0 1 0 17.6 0 8.8 8.8 0 1 0-17.6 0z M12 7v5l3.5 2" fill="none" stroke="#405366" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/> 
+      <text x="319.5" y="835" font-size="12.5" fill="#405366" font-weight="650" text-anchor="middle">我的记录</text> 
+      <a href="08-history.svg" xlink:href="08-history.svg" aria-label="我的记录"> 
+        <rect x="261" y="791" width="116" height="54" fill="transparent" pointer-events="all"/> 
+      </a> 
+    </g> 
+  </g> 
+</svg> 

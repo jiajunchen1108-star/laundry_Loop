@@ -1,0 +1,175 @@
+/* Browser glass surfaces, material layers and fallback styles. */
+.expo-glass-surface,
+.expo-glass-material {
+  position: absolute;
+  inset: 0;
+  
+  pointer-events: none;
+}
+
+.expo-glass-surface {
+  overflow: hidden;
+}
+
+.expo-glass-material {
+  border-radius: inherit;
+}
+
+.expo-glass-surface[data-glass-backend="svg"] {
+  
+  -webkit-backdrop-filter: var(--glass-backdrop);
+  backdrop-filter: var(--glass-backdrop);
+}
+
+html[data-glass-backend="blur"] .expo-glass-surface[data-live-glass] {
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+.expo-glass-surface[data-glass-backend="svg"] .expo-glass-material,
+html[data-glass-backend="scene"] .expo-glass-surface[data-live-glass] .expo-glass-material {
+  opacity: var(--surface-material-opacity, .42);
+}
+
+.expo-glass-surface[data-surface-tone="dark"] {
+  --surface-material-opacity: .81;
+}
+
+.expo-glass-surface[data-surface-tone="button"] {
+  --surface-material-opacity: .72;
+}
+
+.expo-glass-surface[data-surface-tone="dock"] {
+  --surface-material-opacity: .64;
+}
+
+.expo-glass-surface[data-surface-tone="light"][data-glass-backend="svg"]::before,
+html:is([data-glass-backend="scene"], [data-glass-backend="blur"]) .expo-glass-surface[data-surface-tone="light"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(239, 244, 247, .17), rgba(239, 244, 247, .7) 21px,
+    rgba(239, 244, 247, .7) calc(100% - 21px), rgba(239, 244, 247, .17));
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .expo-glass-surface[data-glass-backend] {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .expo-glass-surface[data-glass-backend] .expo-glass-material {
+    opacity: 1;
+  }
+}
+
+.expo-glass-surface[data-surface-tone="dialog"] {
+  background-color: rgba(242, 245, 247, .9);
+}
+
+.expo-glass-surface[data-surface-tone="dialog"][data-glass-backend="svg"],
+html[data-glass-backend="scene"] .expo-glass-surface[data-surface-tone="dialog"] {
+  background-color: rgba(242, 245, 247, .65);
+}
+
+html[data-glass-backend="scene"] body:has(#laundry-glass-root) {
+  background-color: #101923;
+  
+  isolation: isolate;
+}
+
+html[data-glass-backend="scene"] body:has(#laundry-glass-root)::before {
+  content: "";
+  
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image: var(--classroom-tone-gradient, linear-gradient(transparent, transparent)),
+    var(--classroom-scene-image);
+  background-size: 100% 100%;
+  filter: brightness(var(--classroom-tone-brightness, 1));
+}
+
+html[data-glass-backend="scene"] #laundry-glass-root {
+  background-color: transparent;
+}
+
+html[data-glass-backend="scene"] #laundry-glass-backdrop {
+  visibility: hidden;
+}
+
+/* Standalone Expo in a desktop browser uses the resident toolbar finish. */
+.expo-desktop-sign-in { display: none; }
+
+@media (min-width: 760px) and (hover: hover) and (pointer: fine) {
+  #root [data-expo-toolbar] {
+    gap: 8px;
+    --toolbar-ink: #293949;
+    --toolbar-rim: inset 1px 1px 1px rgb(255 255 255 / .83), inset -1px -1px 1px rgb(238 246 254 / .36);
+  }
+  #root [data-expo-toolbar] > * {
+    min-width: 50px;
+    min-height: 50px;
+    border: 1px solid rgb(145 166 188 / .55);
+    border-radius: 20px;
+    corner-shape: superellipse(1.15);
+    color: var(--toolbar-ink);
+    background: linear-gradient(168deg, rgb(255 255 255 / .33), transparent 70%, rgb(66 91 114 / .08)), rgb(222 234 246 / .82);
+    box-shadow: var(--toolbar-rim), 0 2px 5px rgb(41 57 73 / .12);
+    -webkit-backdrop-filter: blur(6px) saturate(1.12);
+    backdrop-filter: blur(6px) saturate(1.12);
+  }
+  #root [data-expo-toolbar] > button {
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border-radius: 50%;
+    corner-shape: round;
+  }
+  #root [data-expo-toolbar] button[aria-pressed] {
+    border-radius: 17px;
+    corner-shape: superellipse(1.15);
+  }
+  .expo-desktop-sign-in {
+    display: grid;
+    position: absolute;
+    inset: 0;
+    place-items: center;
+    border-radius: inherit;
+  }
+  .expo-desktop-sign-in::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background-color: currentColor;
+    -webkit-mask: var(--sign-in-icon) center / contain no-repeat;
+    mask: var(--sign-in-icon) center / contain no-repeat;
+  }
+  #root [data-expo-toolbar] .expo-desktop-sign-in + [dir="auto"] { display: none; }
+  #root [data-expo-toolbar] button:is([aria-pressed="true"], [aria-expanded="true"]) {
+    color: white;
+    background: linear-gradient(164deg, #536d84, #425b72 65%, #354b60);
+    box-shadow: var(--toolbar-rim), 0 2px 5px rgb(32 53 74 / .16);
+  }
+  #root [data-expo-toolbar] > button > [dir="auto"] { color: inherit; }
+  #root [data-expo-toolbar] > button[aria-expanded="true"] > :first-child:not([dir="auto"]) {
+    filter: brightness(0) invert(1);
+  }
+  #root [data-expo-toolbar] button:hover:not([aria-pressed="true"], [aria-expanded="true"]) {
+    background-color: #f1f6fa;
+  }
+  #root [data-expo-toolbar] button:focus-visible { outline: 2px solid #245d91; outline-offset: 2px; }
+  @media (prefers-reduced-transparency: reduce) {
+    #root [data-expo-toolbar] > * {
+      background: #eff3f8;
+      box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    #root [data-expo-toolbar] button:is([aria-pressed="true"], [aria-expanded="true"]) {
+      background: #425b72;
+      box-shadow: none;
+    }
+  }
+}

@@ -1,0 +1,68 @@
+/* Style washer detail navigation and screen transitions. */
+.washer-detail-entry {
+  display: grid;
+  justify-items: start;
+  padding-block: 8px;
+  margin-block: -8px;
+  color: inherit;
+  text-decoration: none;
+}
+.machine-row[data-washer-morph] { position: relative; }
+.washer-detail-entry::after { content: ""; position: absolute; inset: 0; }
+.machine-row[data-washer-morph] .button { position: relative; z-index: 1; }
+.washer-detail-tools { display: flex; gap: 9px; align-items: center; justify-content: space-between; }
+.washer-detail-link, .washer-detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 44px;
+  font-size: .86rem;
+  font-weight: 700;
+  text-underline-offset: .2em;
+}
+.washer-detail-link { color: inherit; flex: none; }
+.washer-detail-back { color: var(--canvas-text); justify-self: start; }
+.washer-detail-back svg { width: 15px; height: 15px; transform: rotate(180deg); }
+.washer-inspector .washer-intro .artwork { max-width: 136px; }
+.washer-inspector .washer-intro h2 { margin: 0 0 5px; }
+.washer-inspector .washer-detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#header h1[tabindex="-1"]:focus { outline: none; }
+html[data-room-transition] {
+  view-transition-name: none;
+  --laundry-shift: clamp(28px, 9vw, 56px);
+  --laundry-ease: cubic-bezier(.23, .79, .19, 1);
+}
+html[data-room-transition="back"] { --laundry-shift: clamp(-56px, -9vw, -28px); }
+html[data-room-transition] .page-scroll { view-transition-name: laundry-scene; }
+html[data-room-transition] .site-footer { view-transition-name: laundry-dock; }
+html[data-room-transition] .tab[aria-current="page"] { view-transition-name: laundry-tab; }
+[data-route-part="card"] { view-transition-name: laundry-card; }
+[data-route-part="number"] { view-transition-name: laundry-number; }
+[data-route-part="image"] { view-transition-name: laundry-image; }
+::view-transition-group(laundry-card),
+::view-transition-group(laundry-number),
+::view-transition-group(laundry-image) {
+  animation-duration: 820ms;
+  animation-timing-function: var(--laundry-ease);
+}
+::view-transition-group(laundry-tab) {
+  border-radius: var(--dock-tab-radius);
+  overflow: clip;
+  animation-duration: 410ms;
+  animation-timing-function: var(--laundry-ease);
+}
+::view-transition-group(laundry-scene) { z-index: 1; }
+::view-transition-group(laundry-card) { z-index: 2; }
+::view-transition-group(laundry-number), ::view-transition-group(laundry-image) { z-index: 3; }
+::view-transition-group(laundry-dock) { z-index: 4; }
+::view-transition-group(laundry-tab) { z-index: 5; }
+::view-transition-old(laundry-scene) { animation: laundry-scene-out 380ms var(--laundry-ease) both; }
+::view-transition-new(laundry-scene) { animation: laundry-scene-in 470ms 70ms var(--laundry-ease) both; }
+::view-transition-old(laundry-dock) { animation: laundry-dock-out 225ms ease both; }
+::view-transition-new(laundry-dock) { animation: laundry-dock-in 310ms 45ms var(--laundry-ease) both; }
+::view-transition-old(laundry-card), ::view-transition-old(laundry-number) { animation-duration: 360ms; }
+::view-transition-new(laundry-card), ::view-transition-new(laundry-number) { animation-duration: 460ms; }
+@keyframes laundry-scene-out { to { opacity: 0; transform: translateX(calc(var(--laundry-shift) * -.7)) scale(.985); } }
+@keyframes laundry-scene-in { from { opacity: 0; transform: translateX(var(--laundry-shift)) scale(.985); } }
+@keyframes laundry-dock-out { to { opacity: 0; } }
+@keyframes laundry-dock-in { from { opacity: 0; transform: translateY(7px); } }

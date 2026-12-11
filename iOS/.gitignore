@@ -1,0 +1,4 @@
+# Xcode user state, build caches and temporary outputs.
+DerivedData/
+xcuserdata/
+.DS_Store

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" lang="en" width="1000" height="690" viewBox="0 0 1000 690" role="img" aria-labelledby="title description">
+  <title id="title">Laundry Loop system data flow</title>
+  <desc id="description">The resident website, live iPhone WebView and classroom Expo Web page exchange requests and snapshots with the resident HTTP entry. The HTTP entry and backend handlers share one Node.js process. A local proxy forwards these requests through the Node-RED Resident Gateway and back to the application's backend, which reads and writes SQLite. Those browser-based clients receive room-change notices over server-sent events. Standalone Expo Go can use a local simulation or a fixed classroom sample. A live Expo Go session polls its configured resident or public API. Node-RED receives simulated washer events from the local Mosquitto MQTT broker, forwards them to the backend over HTTP and publishes indicator changes to the broker. In the physical washer, the ESP32 drives the motor. A Raspberry Pi 5 measures motor vibration and drum weight and reports directly to the backend. The offline iPhone app stores data in local JSON files.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 9 4.5 0 9z" fill="#314a63"/>
+    </marker>
+    <marker id="notice-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 9 4.5 0 9z" fill="#596979"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #182b40; }
+    .section { font-size: 18px; font-weight: 700; }
+    .name { font-size: 23px; font-weight: 700; text-anchor: middle; }
+    .body { font-size: 15px; fill: #43566c; text-anchor: middle; }
+    .label { font-size: 15px; font-weight: 700; }
+    .center { text-anchor: middle; }
+    .small { font-size: 17px; font-weight: 700; text-anchor: middle; }
+    .group { fill: #eff4f8; stroke: #acbecd; stroke-width: 1.3; }
+    .card { fill: #ffffff; stroke: #a3b4c6; stroke-width: 1.4; }
+    .service { fill: #e8f0f7; stroke: #526e87; stroke-width: 1.7; }
+    .primary { fill: #dbe8f5; stroke: #3a5975; stroke-width: 2; }
+    .secondary { fill: #f1f3f5; stroke: #98a5b2; stroke-width: 1.4; }
+    .flow { fill: none; stroke: #314a63; stroke-width: 2.3; stroke-linejoin: round; marker-end: url(#arrow); }
+    .both { marker-start: url(#arrow); }
+    .notice { fill: none; stroke: #596979; stroke-width: 2; stroke-dasharray: 6 5; marker-end: url(#notice-arrow); }
+  </style>
+  <rect width="1000" height="690" fill="#f9fbfd"/>
+  <rect x="1" y="1" width="998" height="688" rx="16" fill="none" stroke="#c7d2dd"/>
+
+  <rect class="group" x="34" y="25" width="654" height="126" rx="14"/>
+  <text class="section" x="52" y="53">Live browser clients</text>
+  <rect class="card" x="52" y="67" width="190" height="68" rx="8"/>
+  <rect class="card" x="264" y="67" width="190" height="68" rx="8"/>
+  <rect class="card" x="476" y="67" width="194" height="68" rx="8"/>
+  <text class="name" x="147" y="96">Web browser</text>
+  <text class="body" x="147" y="119">Desktop and mobile</text>
+  <text class="name" x="359" y="96">iOS</text>
+  <text class="body" x="359" y="119">Live WebView</text>
+  <text class="name" x="573" y="96">Expo Web</text>
+  <text class="body" x="573" y="119">Classroom QR page</text>
+
+  <rect class="secondary" x="732" y="25" width="234" height="166" rx="14"/>
+  <text class="section" x="750" y="53">Offline mode</text>
+  <rect class="card" x="750" y="67" width="198" height="37" rx="8"/>
+  <text class="small" x="849" y="91">iOS offline demo</text>
+  <path class="flow both" d="M849 108 V133"/>
+  <rect class="card" x="750" y="137" width="198" height="38" rx="8"/>
+  <text class="small" x="849" y="162">Local JSON files</text>
+
+  <path class="notice" d="M59 226 V156"/>
+  <text class="label" x="70" y="183">SSE refresh</text>
+  <text class="label" x="70" y="202">notices</text>
+  <path class="flow both" d="M181 156 V222"/>
+  <text class="label" x="194" y="183">HTTP requests</text>
+  <text class="label" x="194" y="202">and snapshots</text>
+
+  <rect class="service" x="34" y="226" width="224" height="94" rx="12"/>
+  <text class="name" x="146" y="267">HTTP entry</text>
+  <text class="body" x="146" y="293">Resident pages and API</text>
+  <path class="flow both" d="M263 274 H373"/>
+  <text class="label center" x="318" y="256">Local HTTP</text>
+
+  <rect class="service" x="378" y="226" width="244" height="94" rx="12"/>
+  <text class="name" x="500" y="267">Node-RED</text>
+  <text class="body" x="500" y="293">Resident Gateway</text>
+  <path class="flow both" d="M627 274 H737"/>
+  <text class="label center" x="682" y="256">Local HTTP</text>
+
+  <rect class="primary" x="742" y="226" width="224" height="94" rx="12"/>
+  <text class="name" x="854" y="267">Backend</text>
+  <text class="body" x="854" y="293">Sessions and laundry rules</text>
+
+  <rect class="card" x="34" y="353" width="174" height="73" rx="10"/>
+  <text class="name" x="121" y="385">Mosquitto</text>
+  <text class="body" x="121" y="408">Local MQTT broker</text>
+  <path class="flow" d="M209 375 H407 V325"/>
+  <text class="label center" x="309" y="366">Washer events</text>
+  <path class="flow" d="M435 321 V411 H213"/>
+  <text class="label center" x="309" y="402">Indicator updates</text>
+
+  <path class="flow" d="M509 321 V375 H767 V325"/>
+  <text class="label center" x="637" y="361">Simulated washer control</text>
+  <path class="flow" d="M500 492 V432 H824 V325"/>
+  <text class="label center" x="662" y="418">Local HTTP telemetry</text>
+
+  <path class="flow both" d="M874 325 V487"/>
+  <text class="label" x="886" y="412">Read/write</text>
+  <rect class="service" x="742" y="492" width="224" height="100" rx="11"/>
+  <text class="name" x="854" y="535">SQLite</text>
+  <text class="body" x="854" y="560">Accounts, bookings, cycles</text>
+
+  <text class="section" x="34" y="474">Physical washer</text>
+  <rect class="card" x="34" y="492" width="224" height="100" rx="11"/>
+  <text class="name" x="146" y="535">ESP32</text>
+  <text class="body" x="146" y="560">Button, motor and light</text>
+  <path class="flow" d="M263 542 H373"/>
+  <text class="label center" x="318" y="522">Motor vibration</text>
+
+  <rect class="card" x="378" y="492" width="244" height="100" rx="11"/>
+  <text class="name" x="500" y="527">Raspberry Pi 5</text>
+  <text class="body" x="500" y="552">Detects the wash phase from</text>
+  <text class="body" x="500" y="572">vibration and drum weight</text>
+  <line x1="34" y1="612" x2="966" y2="612" stroke="#c7d2dd"/>
+  <text class="label" x="34" y="638">Server process</text>
+  <text x="172" y="638" font-size="15">The HTTP entry and backend handlers share one Node.js process.</text>
+  <text class="label" x="34" y="662">Expo Go</text>
+  <text x="172" y="662" font-size="15">Runs a local simulation or fixed sample, or polls a public or signed-in resident API.</text>
+</svg>

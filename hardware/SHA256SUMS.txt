@@ -1,0 +1,2 @@
+ab89686d524a2fa1edc1df69af4b0e2a770ecc04b4aef54e530d5d6d9660e04c  esp32/LaundryLoop-ESP32.bin
+0b4a3936e54119160854eb8924ecb81e66cf273890d861063db588fc7676cfde  pi5/LaundryLoop-Pi5.zip

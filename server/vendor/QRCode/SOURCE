@@ -1,0 +1,7 @@
+This directory contains the JavaScript encoder from vendor/QRCode
+in qrcode-terminal 0.12.0, https://github.com/gtanner/qrcode-terminal.
+The original QRCode for JavaScript encoder is copyright 2009 Kazuhiko Arase,
+licensed under the MIT license. The qrcode-terminal distribution also
+includes the Apache License 2.0. Both license texts are included here.
+
+Laundry Loop adds Chinese explanatory comments to the JavaScript source files.

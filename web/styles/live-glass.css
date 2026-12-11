@@ -1,0 +1,16 @@
+/* Style the translucent surfaces and controls in the live room. */
+:root {
+  --radius: 14px;
+  --canvas-text: var(--ink);
+  --canvas-muted: var(--muted);
+}
+.site::before { content: none; }
+.site-main .brand, .site-header h1 { letter-spacing: -.03em; }
+.site-header h1 { font-size: clamp(29px, 8.5vw, 38px); }
+.card, .dialog { border-radius: var(--radius); }
+.washer-window { --radius: 24px; }
+.live-glass-enabled :is(.card:not(.alert), .dialog, .tabs, .column > .button, .washer-window-actions > .button) {
+  -webkit-backdrop-filter: var(--glass-backdrop, var(--glass-filter, blur(6px) saturate(1.12) brightness(1.03)));
+  backdrop-filter: var(--glass-backdrop, var(--glass-filter, blur(6px) saturate(1.12) brightness(1.03)));
+}
+.live-glass-enabled .tabs { --glass-filter: blur(9px) saturate(1.18) brightness(1.13); }

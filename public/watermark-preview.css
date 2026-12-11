@@ -1,0 +1,37 @@
+/* Style the watermark on the connection preview. */
+.site {
+  --watermark-gutter: calc(3.75 * clamp(5px, min(2.6vw, 2.4vh), 20px));
+  --watermark-x: max(2vw, var(--watermark-gutter));
+  --watermark-y: max(2vh, var(--watermark-gutter));
+  --watermark-width: calc(100% - 2 * var(--watermark-x));
+  --watermark-height: calc(100vh - 2 * var(--watermark-y));
+  --watermark-image-width: calc(4 / 3 * min(var(--watermark-width), var(--watermark-height) * 1080 / 954));
+  --watermark-layer: url("/watermark-glow.png") center / var(--watermark-image-width) auto no-repeat;
+  background: var(--watermark-layer), var(--site-background);
+}
+
+.site::before { content: none; }
+@supports (mask-image: linear-gradient(#000, #000)) or (-webkit-mask-image: linear-gradient(#000, #000)) {
+  .site::before {
+    content: "";
+    inset: 0;
+    max-width: none;
+    margin: 0;
+    background: var(--watermark-layer);
+    -webkit-mask: var(--watermark-layer);
+    mask: var(--watermark-layer);
+    filter: none;
+    opacity: .48;
+  }
+}
+
+@supports (height: 100dvh) {
+  .site { --watermark-height: calc(100dvh - 2 * var(--watermark-y)); }
+}
+
+@media (min-width: 760px) and (min-height: 500px) {
+  .site {
+    --watermark-y: max(9vh, var(--watermark-gutter));
+    --watermark-width: min(760px, calc(100% - 2 * var(--watermark-x)));
+  }
+}

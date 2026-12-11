@@ -1,0 +1,117 @@
+<!-- English reference illustration for the history screen. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="402" height="874" viewBox="0 0 402 874" preserveAspectRatio="xMidYMin meet" lang="en" role="group" aria-labelledby="page-title page-desc" font-family="Inter, Arial, PingFang SC, Microsoft YaHei, sans-serif" style="display:block;max-width:100%;height:auto;margin:0 auto"> 
+  <h:meta xmlns:h="http://www.w3.org/1999/xhtml" name="viewport" content="width=device-width, initial-scale=1"/> 
+  <style>@media (pointer: coarse) and (max-width: 600px) { svg:root { width: 100%; } }</style> 
+  <title id="page-title">My history · Laundry Loop</title> 
+  <desc id="page-desc">Editable mobile design. Times are sample values. Open the running app for a live countdown.</desc> 
+  <defs> 
+    <linearGradient id="mist" x1="0%" y1="0%" x2="35%" y2="100%"> 
+      <stop offset="0%" stop-color="#E2EAF1"/> 
+      <stop offset="47%" stop-color="#CDD9E5"/> 
+      <stop offset="100%" stop-color="#A6BAD0"/> 
+    </linearGradient> 
+    <linearGradient id="glint" x1="0%" x2="100%" y1="0%" y2="0%"> 
+      <stop offset="0%" stop-color="#F3F7FB" stop-opacity="0"/> 
+      <stop offset="50%" stop-color="#F3F7FB" stop-opacity="0.3"/> 
+      <stop offset="100%" stop-color="#F3F7FB" stop-opacity="0"/> 
+    </linearGradient> 
+  </defs> 
+  <g id="layer-1" data-name="Mist-blue background" aria-label="Mist-blue background"> 
+    <rect x="0" y="0" width="402" height="874" fill="url(#mist)"/> 
+    <path d="M270 -20C210 138 203 242 221 334S357 543 402 693L414 713C385 609 281 474 248 345S243 108 289 -20Z" fill="url(#glint)"/> 
+  </g> 
+  <g transform="translate(0,-30)"> 
+    <g id="layer-2" data-name="Brand, language switch and demo controls" aria-label="Brand, language switch and demo controls"> 
+      <path transform="translate(20 52) scale(1)" d="m9.5 15.9-1.9 1.9a3.5 3.5 0 0 1-5-5l6.4-6.4a3.5 3.5 0 0 1 5 0 M14.4 7.8l2.1-2a3.5 3.5 0 1 1 5 5L15 17.4a3.5 3.5 0 0 1-5 0 M7.8 15.7l8.7-8.7" fill="none" stroke="#293949" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/> 
+      <text x="52" y="72" font-size="18" fill="#293949" font-weight="710">Laundry Loop</text> 
+      <rect x="240" y="46" width="88" height="34" rx="17" fill="#E7EDF3" stroke="#F3F7FA" stroke-width="1"/> 
+      <text x="262" y="68" font-size="13" fill="#405366" font-weight="650" text-anchor="middle">中</text> 
+      <a href="../zh/08-history.svg" xlink:href="../zh/08-history.svg" aria-label="Change language"> 
+        <rect x="240" y="41" width="44" height="44" fill="transparent" pointer-events="all"/> 
+      </a> 
+      <rect x="287" y="49" width="38" height="28" rx="14" fill="#425B72"/> 
+      <text x="306" y="68" font-size="13" fill="#FFFFFF" font-weight="650" text-anchor="middle">EN</text> 
+      <a href="../en/08-history.svg" xlink:href="../en/08-history.svg" aria-label="Change language"> 
+        <rect x="284" y="41" width="44" height="44" fill="transparent" pointer-events="all"/> 
+      </a> 
+      <circle cx="361" cy="63" r="18" fill="#EFF3F8" stroke="#F6F8FA" stroke-width="1"/> 
+      <path transform="translate(351 53) scale(0.833)" d="M5 16h14l-2-3v-3a5 5 0 0 0-10 0v3z M10 19a2 2 0 0 0 4 0" fill="none" stroke="#293949" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/> 
+      <a href="10-settings.svg" xlink:href="10-settings.svg" aria-label="Demo and sync"> 
+        <rect x="339" y="41" width="44" height="44" fill="transparent" pointer-events="all"/> 
+      </a> 
+    </g> 
+    <g id="layer-3" data-name="Page title and location" aria-label="Page title and location"> 
+      <text x="20" y="121" font-size="31" fill="#293949" font-weight="730" letter-spacing="-0.6">My history</text> 
+      <path transform="translate(21 137) scale(0.583)" d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0z M14.1 10a2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 0 1 4.2 0z" fill="none" stroke="#405366" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/> 
+      <text x="40" y="149" font-size="13" fill="#405366" font-weight="500">Dorm laundry room</text> 
+      <text x="381" y="149" font-size="13" fill="#405366" font-weight="500" text-anchor="end">Fri, Nov 27</text> 
+    </g> 
+    <g id="layer-4" data-name="Monthly overview" aria-label="Monthly overview"> 
+      <rect x="20" y="166" width="362" height="158" rx="22" fill="#EFF3F8" stroke="#F8FAFC" stroke-width="1"/> 
+      <path transform="translate(39 187) scale(0.75)" d="m12 2 8 3v6c0 4.4-4 8.1-8 10-4-1.9-8-5.6-8-10V5z m-3.5 9.5 2.5 2.5 4.5-5" fill="none" stroke="#425B72" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/> 
+      <text x="64" y="202" font-size="15" fill="#293949" font-weight="650">Pickup score</text> 
+      <text x="40" y="261" font-size="44" fill="#293949" font-weight="750">82</text> 
+      <text x="103" y="259" font-size="17" fill="#405366" font-weight="550">/ 100</text> 
+      <text x="40" y="293" font-size="14" fill="#285F49" font-weight="650">On-time pickup +2</text> 
+      <line x1="199" y1="189" x2="199" y2="302" stroke="#92A4B6" stroke-width="1" stroke-linecap="round"/> 
+      <text x="219" y="202" font-size="15" fill="#293949" font-weight="650">Monthly overview</text> 
+      <text x="219" y="245" font-size="13" fill="#405366" font-weight="550">Washes</text> 
+      <text x="360" y="245" font-size="16" fill="#293949" font-weight="700" text-anchor="end">1</text> 
+      <text x="219" y="281" font-size="13" fill="#405366" font-weight="550">Wash time</text> 
+      <text x="360" y="281" font-size="15" fill="#293949" font-weight="700" text-anchor="end">40 min</text> 
+      <a href="09-score.svg" xlink:href="09-score.svg" aria-label="View pickup score"> 
+        <rect x="24" y="169" width="172" height="150" fill="transparent" pointer-events="all"/> 
+      </a> 
+    </g> 
+    <rect x="20" y="338" width="362" height="36" rx="12" fill="#B8C9DA"/> 
+    <text x="35" y="363" font-size="18" fill="#293949" font-weight="700">Wash records</text> 
+    <text x="367" y="362" font-size="13" fill="#405366" font-weight="550" text-anchor="end">1 record</text> 
+    <g id="layer-5" data-name="Wash record" aria-label="Wash record"> 
+      <rect x="20" y="384" width="362" height="266" rx="22" fill="#B8C9DA" stroke="#92A4B6" stroke-width="1"/> 
+      <text x="40" y="424" font-size="23" fill="#293949" font-weight="700">Washer 01</text> 
+      <text x="40" y="451" font-size="13" fill="#405366" font-weight="550">Nov 27 · Standard · 40 min</text> 
+      <rect x="249" y="398" width="112" height="37" rx="18.5" fill="#DDEAE6"/> 
+      <text x="305" y="420.92" font-size="13" fill="#285F49" font-weight="650" text-anchor="middle">On time +2</text> 
+      <text x="40" y="485" font-size="15" fill="#405366" font-weight="500">Wash started</text> 
+      <text x="362" y="485" font-size="16" fill="#293949" font-weight="650" text-anchor="end">15:40</text> 
+      <text x="40" y="513" font-size="15" fill="#405366" font-weight="500">Cycle finished</text> 
+      <text x="362" y="513" font-size="16" fill="#293949" font-weight="650" text-anchor="end">16:20</text> 
+      <text x="40" y="541" font-size="15" fill="#405366" font-weight="500">Pickup confirmed</text> 
+      <text x="362" y="541" font-size="16" fill="#293949" font-weight="650" text-anchor="end">16:24</text> 
+      <line x1="40" y1="561" x2="362" y2="561" stroke="#92A4B6" stroke-width="1" stroke-linecap="round"/> 
+      <text x="40" y="591" font-size="13" fill="#405366" font-weight="550">Time to pickup</text> 
+      <text x="40" y="622" font-size="21" fill="#293949" font-weight="700">4 min</text> 
+      <text x="362" y="591" font-size="13" fill="#405366" font-weight="550" text-anchor="end">Pickup deadline</text> 
+      <text x="362" y="622" font-size="21" fill="#293949" font-weight="700" text-anchor="end">16:30</text> 
+    </g> 
+    <g id="layer-6" data-name="View score details" aria-label="View score details"> 
+      <rect x="20" y="670" width="362" height="56" rx="17" fill="#425B72" stroke="#425B72" stroke-width="1"/> 
+      <text x="39" y="704" font-size="16" fill="#FFFFFF" font-weight="650">View score details</text> 
+      <path transform="translate(343 687.5) scale(0.875)" d="M3 12h16m-6-6 6 6-6 6" fill="none" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/> 
+      <a href="09-score.svg" xlink:href="09-score.svg" aria-label="View score details"> 
+        <rect x="20" y="670" width="362" height="56" fill="transparent" pointer-events="all"/> 
+      </a> 
+    </g> 
+  </g> 
+  <g transform="translate(0,11)"> 
+    <g id="layer-7" data-name="Bottom navigation" aria-label="Bottom navigation"> 
+      <rect x="20" y="787" width="362" height="62" rx="20" fill="#D9E2EC" stroke="#EEF3F7" stroke-width="1"/> 
+      <path transform="translate(74.5 799) scale(0.75)" d="M4 20V4h12v16M2 20h20M16 10h4v10M8 8h1M12 8h1M8 12h1M12 12h1M9 20v-4h3v4" fill="none" stroke="#405366" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/> 
+      <text x="83.5" y="835" font-size="12.5" fill="#405366" font-weight="650" text-anchor="middle">Laundry room</text> 
+      <a href="01-room.svg" xlink:href="01-room.svg" aria-label="Laundry room"> 
+        <rect x="25" y="791" width="116" height="54" fill="transparent" pointer-events="all"/> 
+      </a> 
+      <path transform="translate(192.5 799) scale(0.75)" d="M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M4 8h16M7 5.5h2M15.5 5.5h.5M16.6 14.2a4.6 4.6 0 1 1-9.2 0 4.6 4.6 0 0 1 9.2 0z" fill="none" stroke="#405366" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/> 
+      <text x="201.5" y="835" font-size="12.5" fill="#405366" font-weight="650" text-anchor="middle">My laundry</text> 
+      <a href="03-idle.svg" xlink:href="03-idle.svg" aria-label="My laundry"> 
+        <rect x="143" y="791" width="116" height="54" fill="transparent" pointer-events="all"/> 
+      </a> 
+      <rect x="261" y="792" width="116" height="52" rx="15" fill="#425B72"/> 
+      <path transform="translate(310.5 799) scale(0.75)" d="M3.2 12a8.8 8.8 0 1 0 17.6 0 8.8 8.8 0 1 0-17.6 0z M12 7v5l3.5 2" fill="none" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/> 
+      <text x="319.5" y="835" font-size="12.5" fill="#FFFFFF" font-weight="650" text-anchor="middle">History</text> 
+      <a href="08-history.svg" xlink:href="08-history.svg" aria-label="History"> 
+        <rect x="261" y="791" width="116" height="54" fill="transparent" pointer-events="all"/> 
+      </a> 
+    </g> 
+  </g> 
+</svg> 

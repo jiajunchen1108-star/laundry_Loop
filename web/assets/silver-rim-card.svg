@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="364" height="221" viewBox="19 183 364 221" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="Cloud-Rim" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.98" />
+      <stop offset="0.19" stop-color="#FFFFFF" stop-opacity="0.91" />
+      <stop offset="0.38" stop-color="#EDF7FF" stop-opacity="0.57" />
+      <stop offset="0.52" stop-color="#8CABB8" stop-opacity="0.42" />
+      <stop offset="0.74" stop-color="#D3E1EB" stop-opacity="0.61" />
+      <stop offset="0.94" stop-color="#FCFFFF" stop-opacity="0.97" />
+      <stop offset="1" stop-color="#D3E6ED" stop-opacity="0.8" />
+    </linearGradient>
+    <linearGradient id="Inner-Edge" x1="0" y1="0" x2="0.23" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#FAFDFF" stop-opacity="0.7" />
+      <stop offset="0.21" stop-color="#F9FEFF" stop-opacity="0.28" />
+      <stop offset="0.47" stop-color="#D6E7F1" stop-opacity="0.02" />
+      <stop offset="0.73" stop-color="#193745" stop-opacity="0.29" />
+      <stop offset="0.88" stop-color="#7493A1" stop-opacity="0.4" />
+      <stop offset="1" stop-color="#F9FFFF" stop-opacity="0.68" />
+    </linearGradient>
+  </defs>
+  <g id="Washer-Card-Glass-80" opacity=".8">
+    <rect x="20" y="184" width="362" height="219" rx="14" fill="none" stroke="url(#Cloud-Rim)" stroke-width="1.5" id="Washer-Card" ry="14" stroke-opacity="1" />
+    <rect id="Washer-Card-Inner-Edge" x="21.65" y="185.65" width="358.7" height="215.7" rx="12.35" ry="12.35" fill="none" stroke="url(#Inner-Edge)" stroke-width="1.0" />
+  </g>
+</svg>

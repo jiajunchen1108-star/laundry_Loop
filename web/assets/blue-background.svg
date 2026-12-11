@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="402" height="874" viewBox="0 0 402 874" preserveAspectRatio="none">
+  <!-- Cool daylight over low-saturation mist blue. -->
+  <defs>
+    <linearGradient id="silver-to-mist" x1="100" y1="0" x2="320" y2="874" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F8FB"/>
+      <stop offset=".16" stop-color="#E5EDF4"/>
+      <stop offset=".29" stop-color="#D7E3ED"/>
+      <stop offset=".42" stop-color="#CAD9E6"/>
+      <stop offset=".6" stop-color="#BECFDF"/>
+      <stop offset=".82" stop-color="#AFBED0"/>
+      <stop offset="1" stop-color="#A4B6C8"/>
+    </linearGradient>
+    <radialGradient id="top-light" cx="-7" cy="138" r="310" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FBFDFF" stop-opacity=".64"/>
+      <stop offset="1" stop-color="#FBFDFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lower-glow" cx="407" cy="660" r="235" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#87A4BE" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#87A4BE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="reflected-arc" cx="109%" cy="24%" r="63%">
+      <stop offset=".65" stop-color="#C5D9EA" stop-opacity="0"/>
+      <stop offset=".76" stop-color="#EAF4FD" stop-opacity=".04"/>
+      <stop offset=".84" stop-color="#D2E5F3" stop-opacity=".13"/>
+      <stop offset=".89" stop-color="#E8F4FB" stop-opacity=".22"/>
+      <stop offset=".923" stop-color="#D7E9F6" stop-opacity=".10"/>
+      <stop offset=".99" stop-color="#C3D8E8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="402" height="874" fill="url(#silver-to-mist)"/>
+  <rect width="402" height="874" fill="url(#top-light)"/>
+  <rect width="402" height="874" fill="url(#lower-glow)"/>
+  <rect width="402" height="874" fill="url(#reflected-arc)"/>
+</svg>

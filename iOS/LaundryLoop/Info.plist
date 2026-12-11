@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Live connection mode talks to the laundry room server over the local Wi-Fi network. -->
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <!-- Allow the embedded WKWebView to reach the room server on a Mac or Raspberry Pi. -->
+        <key>NSAllowsLocalNetworking</key>
+        <true/>
+    </dict>
+    <!-- System prompt shown on iPhone when requesting local network access for the first time. -->
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>Laundry Loop uses your Wi-Fi network to show live washer status from your laundry room.</string>
+</dict>
+</plist>

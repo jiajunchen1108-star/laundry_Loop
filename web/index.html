@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <!-- Shared resident interface for web, phone and the iOS web view. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#F5F8FB">
+  <title>Laundry Loop · 共享洗衣房</title>
+  <link rel="icon" href="assets/loop-logo.png">
+  <link rel="stylesheet" href="styles/style.css">
+  <link rel="stylesheet" href="styles/blue.css">
+  <link rel="stylesheet" href="styles/live-glass.css">
+  <link rel="stylesheet" href="styles/background-tuner.css">
+  <link rel="stylesheet" href="styles/room-navigation.css">
+  <link rel="stylesheet" href="styles/desktop.css" media="(min-width: 760px) and (hover: hover) and (pointer: fine)">
+  <script defer src="shared/constants.js"></script>
+  <script defer src="shared/pickupTiming.js"></script>
+  <script defer src="data/common.js"></script>
+  <script defer src="shared/i18n/base.js"></script>
+  <script defer src="data/i18n.js"></script>
+  <script defer src="shared/pickupScore.js"></script>
+  <script defer src="adapters/live-api.js"></script>
+  <script defer src="core/store.js"></script>
+  <script defer src="views/ui.js"></script>
+  <script defer src="core/room-navigation.js"></script>
+  <script defer src="views/helpers.js"></script>
+  <script defer src="views/room.js"></script>
+  <script defer src="views/laundry.js"></script>
+  <script defer src="views/history.js"></script>
+  <script defer src="views/screens.js"></script>
+  <script defer src="views/dialogs.js"></script>
+  <script defer src="effects/background-tuner.js"></script>
+  <script defer src="effects/glass-scene.js"></script>
+  <script defer src="effects/glass-optics.js"></script>
+  <script defer src="effects/phase-animations.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body class="site">
+  <div class="page-scroll">
+    <main id="main" class="site-main">
+      <header id="header" class="site-header"></header>
+      <div id="notice-region"></div>
+      <div id="screen"></div>
+      <noscript>请启用 JavaScript 以查看洗衣机状态。Enable JavaScript to view washer status.</noscript>
+    </main>
+  </div>
+  <footer class="site-footer"><nav class="tabs" id="tabs" aria-label="页面导航"></nav></footer>
+  <dialog id="dialog" class="dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+</body>
+</html>

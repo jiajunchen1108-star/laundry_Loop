@@ -1,0 +1,14 @@
+{
+  "name": "laundry-loop",
+  "version": "6.0.0",
+  "private": true,
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node scripts/start.cjs",
+    "phone": "node scripts/start.cjs --lan",
+    "native": "npm --prefix native run web --",
+    "classroom": "npm --prefix native run build:web && node scripts/start.cjs --lan --classroom",
+    "hardware": "node scripts/start.cjs --lan --hardware",
+    "local": "node scripts/start.cjs"
+  }
+}
